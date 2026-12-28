@@ -1,0 +1,22 @@
+{
+  "slug": "_template",
+  "eventTitle": "Your Event",
+  "hostNames": "",
+  "headline": "A special day, shared with special people.",
+  "description": "Add the invitation message supplied by the hosts. Replace all placeholders before sharing this page.",
+  "eventDateTime": "",
+  "endDateTime": "",
+  "venue": "",
+  "address": "",
+  "mapUrl": "",
+  "theme": "elegant-indian",
+  "template": "event-invitation",
+  "enquiryMode": "email",
+  "schedule": [],
+  "gallery": [],
+  "socialLinks": [],
+  "ogImage": "",
+  "metaTitle": "Your Event | Invitation",
+  "metaDescription": "A digital event invitation. Add verified event details before publishing.",
+  "isTemplate": true
+}

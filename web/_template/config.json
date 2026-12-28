@@ -1,0 +1,23 @@
+{
+  "slug": "_template",
+  "businessName": "Your Business Name",
+  "ownerName": "",
+  "headline": "A digital home for your business.",
+  "description": "Replace this introduction with a short, accurate description supplied by the business owner.",
+  "phone": "",
+  "email": "",
+  "address": "",
+  "mapUrl": "",
+  "website": "",
+  "logo": "",
+  "theme": "dark-premium",
+  "template": "professional-website",
+  "enquiryMode": "email",
+  "services": [],
+  "gallery": [],
+  "socialLinks": [],
+  "ogImage": "",
+  "metaTitle": "Your Business Name | Website",
+  "metaDescription": "A professional mini website. Update this description with verified business information.",
+  "isTemplate": true
+}

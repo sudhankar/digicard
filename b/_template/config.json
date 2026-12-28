@@ -1,0 +1,23 @@
+{
+  "slug": "_template",
+  "businessName": "Your Business Name",
+  "ownerName": "",
+  "headline": "A better way to introduce your business.",
+  "description": "Replace this introduction with a short, accurate description provided by the business owner.",
+  "phone": "",
+  "email": "",
+  "address": "",
+  "mapUrl": "",
+  "website": "",
+  "logo": "",
+  "theme": "dark-premium",
+  "template": "business-card",
+  "enquiryMode": "email",
+  "services": [],
+  "gallery": [],
+  "socialLinks": [],
+  "ogImage": "",
+  "metaTitle": "Your Business Name | Digital Card",
+  "metaDescription": "A digital business card. Update this description with verified business information.",
+  "isTemplate": true
+}

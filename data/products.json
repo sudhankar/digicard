@@ -1,0 +1,201 @@
+[
+  {
+    "id": "DC-BIZ-001",
+    "name": "Executive Digital Card",
+    "category": "business-card",
+    "categoryLabel": "Business Digital Card",
+    "description": "A clean, confident digital business card with the essentials your network needs to reach you.",
+    "price": 999,
+    "billingPeriod": "12 Months",
+    "renewalPrice": null,
+    "renewalTerms": "Renewal price is to be confirmed in writing before expiry.",
+    "features": [
+      "Personal profile and business details",
+      "Tap-to-call and email actions",
+      "Social and website links",
+      "Shareable single-page URL",
+      "Mobile-first responsive layout"
+    ],
+    "customization": [
+      "Brand colours and logo",
+      "Profile photo",
+      "Contact and social links"
+    ],
+    "previewImage": "assets/previews/business-card.svg",
+    "demoUrl": "",
+    "previewStatus": "concept",
+    "enquiryMode": "",
+    "availability": "available",
+    "packageName": "Starter",
+    "setupPrice": 999,
+    "additionalCharges": "Domain purchase or scope beyond listed features, if requested, is quoted separately.",
+    "includedUpdates": "Confirm included update allowance before ordering.",
+    "paymentUrl": ""
+  },
+  {
+    "id": "DC-BIZ-002",
+    "name": "Business Plus Card",
+    "category": "business-card",
+    "categoryLabel": "Business Digital Card",
+    "description": "A richer digital profile for brands that need more room for services, links and a distinctive first impression.",
+    "price": 1499,
+    "billingPeriod": "12 Months",
+    "renewalPrice": null,
+    "renewalTerms": "Renewal price is to be confirmed in writing before expiry.",
+    "features": [
+      "Everything in Starter",
+      "Expanded service highlights",
+      "Photo or brand gallery section",
+      "Enquiry action",
+      "Custom branded visual treatment"
+    ],
+    "customization": [
+      "Logo and colour system",
+      "Service list",
+      "Gallery and social links"
+    ],
+    "previewImage": "assets/previews/business-plus.svg",
+    "demoUrl": "",
+    "previewStatus": "concept",
+    "enquiryMode": "",
+    "availability": "available",
+    "packageName": "Business Plus",
+    "setupPrice": 1499,
+    "additionalCharges": "Custom domain and any additional sections are quoted separately.",
+    "includedUpdates": "Confirm included update allowance before ordering.",
+    "paymentUrl": ""
+  },
+  {
+    "id": "DC-WEB-001",
+    "name": "Business Mini Website",
+    "category": "mini-website",
+    "categoryLabel": "Premium Mini Website",
+    "description": "A focused business website with space to introduce your brand, services, gallery and contact options.",
+    "price": 2499,
+    "billingPeriod": "12 Months",
+    "renewalPrice": null,
+    "renewalTerms": "Renewal price is to be confirmed in writing before expiry.",
+    "features": [
+      "Responsive business landing page",
+      "About and service sections",
+      "Photo gallery area",
+      "Contact and map links",
+      "Search and social metadata setup"
+    ],
+    "customization": [
+      "Brand colours, logo and imagery",
+      "Business copy and service list",
+      "Contact, social and map links"
+    ],
+    "previewImage": "assets/previews/mini-website.svg",
+    "demoUrl": "",
+    "previewStatus": "concept",
+    "enquiryMode": "",
+    "availability": "available",
+    "packageName": "Premium",
+    "setupPrice": 2499,
+    "additionalCharges": "Custom domain, paid third-party services and additional scope are quoted separately.",
+    "includedUpdates": "Confirm included update allowance before ordering.",
+    "paymentUrl": ""
+  },
+  {
+    "id": "DC-EVT-001",
+    "name": "The Essential Invitation",
+    "category": "event-invitation",
+    "categoryLabel": "Event Invitation Website",
+    "description": "A graceful, mobile-friendly invitation page for a special celebration, with the key details guests need.",
+    "price": 499,
+    "billingPeriod": "30 Days",
+    "renewalPrice": null,
+    "renewalTerms": "Any extension or renewal is quoted before the original validity ends.",
+    "features": [
+      "Event title and host names",
+      "Date, time and venue details",
+      "Map and share links",
+      "Elegant responsive invitation layout",
+      "30-day validity"
+    ],
+    "customization": [
+      "Event theme and colours",
+      "Names, date and venue",
+      "Invitation wording and one image"
+    ],
+    "previewImage": "assets/previews/event-essential.svg",
+    "demoUrl": "",
+    "previewStatus": "concept",
+    "enquiryMode": "",
+    "availability": "available",
+    "packageName": "Basic",
+    "setupPrice": 499,
+    "additionalCharges": "Additional galleries, RSVP workflows or custom domain are quoted separately.",
+    "includedUpdates": "Confirm included update allowance before ordering.",
+    "paymentUrl": ""
+  },
+  {
+    "id": "DC-EVT-002",
+    "name": "The Signature Celebration",
+    "category": "event-invitation",
+    "categoryLabel": "Premium Event Website",
+    "description": "A more expressive event website for weddings and milestone celebrations, built around your story and schedule.",
+    "price": 999,
+    "billingPeriod": "90 Days",
+    "renewalPrice": null,
+    "renewalTerms": "Any extension or renewal is quoted before the original validity ends.",
+    "features": [
+      "Couple or host introduction",
+      "Countdown and event schedule",
+      "Venue map and share invitation",
+      "Photo gallery section",
+      "RSVP enquiry section",
+      "90-day validity"
+    ],
+    "customization": [
+      "Traditional or contemporary theme",
+      "Event schedule and venue",
+      "Gallery images and RSVP fields"
+    ],
+    "previewImage": "assets/previews/event-signature.svg",
+    "demoUrl": "",
+    "previewStatus": "concept",
+    "enquiryMode": "",
+    "availability": "available",
+    "packageName": "Premium",
+    "setupPrice": 999,
+    "additionalCharges": "Additional features, custom domain and paid external services are quoted separately.",
+    "includedUpdates": "Confirm included update allowance before ordering.",
+    "paymentUrl": ""
+  },
+  {
+    "id": "DC-EVT-003",
+    "name": "The Little Moments Invite",
+    "category": "event-invitation",
+    "categoryLabel": "Birthday & Family Event Website",
+    "description": "A cheerful digital invitation for birthdays, anniversaries, housewarmings and family gatherings.",
+    "price": 499,
+    "billingPeriod": "30 Days",
+    "renewalPrice": null,
+    "renewalTerms": "Any extension or renewal is quoted before the original validity ends.",
+    "features": [
+      "Personalised event heading",
+      "Date and venue information",
+      "Map and share links",
+      "Mobile-friendly invitation page",
+      "30-day validity"
+    ],
+    "customization": [
+      "Event colours and style",
+      "Host names and details",
+      "Photo and invitation message"
+    ],
+    "previewImage": "assets/previews/event-essential.svg",
+    "demoUrl": "",
+    "previewStatus": "concept",
+    "enquiryMode": "",
+    "availability": "available",
+    "packageName": "Basic",
+    "setupPrice": 499,
+    "additionalCharges": "Additional sections or custom domain are quoted separately.",
+    "includedUpdates": "Confirm included update allowance before ordering.",
+    "paymentUrl": ""
+  }
+]

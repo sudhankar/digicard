@@ -1,0 +1,97 @@
+[
+  {
+    "id": "price-biz-starter",
+    "name": "Starter",
+    "type": "Business Digital Card",
+    "price": 999,
+    "validity": "12 Months",
+    "highlight": false,
+    "features": [
+      "Personal digital profile",
+      "Tap-to-call and email",
+      "Social and website links",
+      "Shareable page URL"
+    ],
+    "renewalPrice": null,
+    "renewalTerms": "Renewal price to be confirmed in writing.",
+    "availability": "available",
+    "productCode": "DC-BIZ-001",
+    "paymentUrl": ""
+  },
+  {
+    "id": "price-biz-plus",
+    "name": "Business Plus",
+    "type": "Business Digital Card",
+    "price": 1499,
+    "validity": "12 Months",
+    "highlight": true,
+    "features": [
+      "Everything in Starter",
+      "Service highlights",
+      "Gallery section",
+      "Custom branded styling"
+    ],
+    "renewalPrice": null,
+    "renewalTerms": "Renewal price to be confirmed in writing.",
+    "availability": "available",
+    "productCode": "DC-BIZ-002",
+    "paymentUrl": ""
+  },
+  {
+    "id": "price-mini-premium",
+    "name": "Premium",
+    "type": "Business Mini Website",
+    "price": 2499,
+    "validity": "12 Months",
+    "highlight": false,
+    "features": [
+      "Responsive business page",
+      "About and services",
+      "Gallery area",
+      "Contact and map links"
+    ],
+    "renewalPrice": null,
+    "renewalTerms": "Renewal price to be confirmed in writing.",
+    "availability": "available",
+    "productCode": "DC-WEB-001",
+    "paymentUrl": ""
+  },
+  {
+    "id": "price-event-basic",
+    "name": "Basic",
+    "type": "Event Invitation Website",
+    "price": 499,
+    "validity": "30 Days",
+    "highlight": false,
+    "features": [
+      "Event title and host names",
+      "Date and venue",
+      "Map and share links",
+      "Elegant invitation layout"
+    ],
+    "renewalPrice": null,
+    "renewalTerms": "Any extension quoted before expiry.",
+    "availability": "available",
+    "productCode": "DC-EVT-001",
+    "paymentUrl": ""
+  },
+  {
+    "id": "price-event-premium",
+    "name": "Premium",
+    "type": "Event Invitation Website",
+    "price": 999,
+    "validity": "90 Days",
+    "highlight": true,
+    "features": [
+      "Couple or host introduction",
+      "Countdown and schedule",
+      "Venue map and share",
+      "Gallery and RSVP section"
+    ],
+    "renewalPrice": null,
+    "renewalTerms": "Any extension quoted before expiry.",
+    "availability": "available",
+    "productCode": "DC-EVT-002",
+    "paymentUrl": ""
+  }
+]

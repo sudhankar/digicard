@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" fill="none">
+ <defs>
+  <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3c5379"/><stop offset=".45" stop-color="#111c33"/><stop offset="1" stop-color="#080d1b"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91e5ef"/><stop offset=".55" stop-color="#6398ff"/><stop offset="1" stop-color="#937cff"/></linearGradient>
+  <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfd8"/><stop offset="1" stop-color="#b77f9e"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#203c65"/><stop offset="1" stop-color="#10182b"/></linearGradient>
+  <filter id="shadow" x="-50%" y="-30%" width="200%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="23"/></filter>
+ </defs>
+ <ellipse cx="386" cy="583" rx="260" ry="62" fill="#3379d8" opacity=".22" filter="url(#glow)"/>
+ <ellipse cx="390" cy="613" rx="240" ry="35" fill="#020611" opacity=".55"/>
+ <!-- Left business card phone -->
+ <g filter="url(#shadow)" transform="translate(80 140) rotate(-12 125 245)">
+  <rect x="9" y="0" width="235" height="462" rx="36" fill="#050913" stroke="#667d9e" stroke-width="2"/>
+  <rect x="19" y="10" width="215" height="442" rx="29" fill="url(#phone)" stroke="#283d5b"/>
+  <rect x="91" y="17" width="70" height="13" rx="7" fill="#030711"/>
+  <circle cx="126" cy="117" r="40" fill="url(#blue)"/>
+  <circle cx="126" cy="104" r="13" fill="#102544"/><path d="M97 143c5-18 17-27 29-27s25 9 29 27" fill="#102544"/>
+  <text x="126" y="184" fill="#f1f5ff" font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">YOUR NAME</text>
+  <text x="126" y="202" fill="#8facd2" font-family="Arial,sans-serif" font-size="8" letter-spacing="2" text-anchor="middle">CREATIVE PROFESSIONAL</text>
+  <path d="M53 225h145" stroke="#54729a" stroke-opacity=".45"/>
+  <rect x="45" y="244" width="160" height="43" rx="12" fill="#203c66" stroke="#5b8bca" stroke-opacity=".4"/>
+  <circle cx="67" cy="265" r="10" fill="#75c8e5" opacity=".2"/><path d="M63 265h8m-4-4v8" stroke="#9ce4f0" stroke-width="1.5"/>
+  <text x="88" y="269" fill="#d6e6ff" font-family="Arial,sans-serif" font-size="9">Save Contact</text>
+  <rect x="45" y="297" width="160" height="43" rx="12" fill="#132b4c" stroke="#5b8bca" stroke-opacity=".25"/>
+  <circle cx="67" cy="318" r="10" fill="#75c8e5" opacity=".2"/><path d="M62 318h10m-5-5v10" stroke="#9ce4f0" stroke-width="1.5"/>
+  <text x="88" y="322" fill="#d6e6ff" font-family="Arial,sans-serif" font-size="9">Call / Message</text>
+  <rect x="45" y="357" width="45" height="20" rx="7" fill="#2c4b76"/><rect x="97" y="357" width="45" height="20" rx="7" fill="#2c4b76"/><rect x="149" y="357" width="56" height="20" rx="7" fill="#2c4b76"/>
+  <text x="126" y="420" fill="#718cae" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.5" text-anchor="middle">DIGITAL IDENTITY</text>
+ </g>
+ <!-- Center premium site phone -->
+ <g filter="url(#shadow)" transform="translate(276 64)">
+  <rect x="0" y="0" width="250" height="525" rx="39" fill="#040812" stroke="#7186a7" stroke-width="2"/>
+  <rect x="10" y="10" width="230" height="505" rx="31" fill="#0d172a" stroke="#293d5b"/>
+  <rect x="85" y="17" width="80" height="14" rx="7" fill="#030711"/>
+  <rect x="22" y="51" width="206" height="196" rx="22" fill="url(#glass)"/>
+  <circle cx="187" cy="88" r="50" fill="#3877ce" opacity=".25"/>
+  <text x="43" y="83" fill="#8bcce9" font-family="Arial,sans-serif" font-size="7" letter-spacing="2">YOUR BUSINESS</text>
+  <text x="43" y="126" fill="#eff5ff" font-family="Arial,sans-serif" font-size="22" font-weight="700">Make it</text>
+  <text x="43" y="153" fill="#8edcf0" font-family="Arial,sans-serif" font-size="22" font-weight="700">memorable.</text>
+  <text x="43" y="177" fill="#adc1dd" font-family="Arial,sans-serif" font-size="8">A considered experience for your</text>
+  <text x="43" y="190" fill="#adc1dd" font-family="Arial,sans-serif" font-size="8">customers, from the first tap.</text>
+  <rect x="43" y="207" width="89" height="24" rx="12" fill="url(#blue)"/><text x="87" y="222" fill="#081421" font-family="Arial,sans-serif" font-size="7" font-weight="700" text-anchor="middle">EXPLORE MORE</text>
+  <text x="27" y="275" fill="#ecf3ff" font-family="Arial,sans-serif" font-size="10" font-weight="700">What we do</text>
+  <rect x="25" y="287" width="200" height="53" rx="11" fill="#152742" stroke="#375982" stroke-opacity=".5"/>
+  <rect x="36" y="299" width="28" height="28" rx="8" fill="#2b5f9c"/><path d="M44 313h12m-6-6v12" stroke="#b8eafa" stroke-width="1.4"/>
+  <rect x="75" y="300" width="86" height="5" rx="3" fill="#b3c6e2"/><rect x="75" y="311" width="130" height="4" rx="2" fill="#536e94"/><rect x="75" y="320" width="108" height="4" rx="2" fill="#536e94"/>
+  <rect x="25" y="350" width="200" height="53" rx="11" fill="#152742" stroke="#375982" stroke-opacity=".5"/>
+  <rect x="36" y="362" width="28" height="28" rx="8" fill="#544e9f"/><path d="M43 376h14m-7-7v14" stroke="#d1c8ff" stroke-width="1.4"/>
+  <rect x="75" y="363" width="86" height="5" rx="3" fill="#b3c6e2"/><rect x="75" y="374" width="130" height="4" rx="2" fill="#536e94"/><rect x="75" y="383" width="108" height="4" rx="2" fill="#536e94"/>
+  <rect x="25" y="420" width="200" height="53" rx="11" fill="#14223b"/>
+  <text x="125" y="441" fill="#91d8e9" font-family="Arial,sans-serif" font-size="8" text-anchor="middle">LET'S CONNECT</text>
+  <text x="125" y="456" fill="#dceaff" font-family="Arial,sans-serif" font-size="7" text-anchor="middle">CONTACT • LOCATION • SOCIAL</text>
+ </g>
+ <!-- Right invitation phone -->
+ <g filter="url(#shadow)" transform="translate(525 151) rotate(10 102 225)">
+  <rect x="0" y="0" width="205" height="440" rx="34" fill="#050812" stroke="#7c7790" stroke-width="2"/>
+  <rect x="9" y="9" width="187" height="422" rx="27" fill="#241b2b" stroke="#67516b"/>
+  <rect x="68" y="15" width="68" height="12" rx="6" fill="#060a13"/>
+  <rect x="22" y="48" width="161" height="370" rx="5" fill="url(#pink)"/>
+  <path d="M34 60h137v345H34z" stroke="#8f6079" stroke-opacity=".7" fill="none"/>
+  <path d="M43 78c20 6 20 24 0 31m119-31c-20 6-20 24 0 31" stroke="#946a7b" stroke-opacity=".55" fill="none"/>
+  <text x="102" y="124" fill="#614252" font-family="Georgia,serif" font-size="7" letter-spacing="3" text-anchor="middle">TOGETHER WITH OUR FAMILIES</text>
+  <text x="102" y="171" fill="#543747" font-family="Georgia,serif" font-size="27" font-style="italic" text-anchor="middle">You're</text>
+  <text x="102" y="202" fill="#543747" font-family="Georgia,serif" font-size="27" font-style="italic" text-anchor="middle">invited</text>
+  <path d="M65 219h74" stroke="#976b7b" stroke-width=".8"/>
+  <text x="102" y="246" fill="#6c4b5a" font-family="Georgia,serif" font-size="11" text-anchor="middle">A BEAUTIFUL CELEBRATION</text>
+  <text x="102" y="283" fill="#543747" font-family="Georgia,serif" font-size="18" font-style="italic" text-anchor="middle">The Wedding</text>
+  <text x="102" y="306" fill="#6c4b5a" font-family="Arial,sans-serif" font-size="7" letter-spacing="2" text-anchor="middle">DATE • TIME • VENUE</text>
+  <circle cx="102" cy="351" r="16" stroke="#956e7f" stroke-opacity=".8" fill="none"/><path d="M102 339v24m-12-12h24" stroke="#956e7f" stroke-opacity=".8"/>
+  <text x="102" y="394" fill="#79576a" font-family="Arial,sans-serif" font-size="6" letter-spacing="2" text-anchor="middle">PLEASE JOIN US</text>
+ </g>
+</svg>

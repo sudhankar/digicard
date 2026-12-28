@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DIGICARD mark">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9fe9f0"/><stop offset=".52" stop-color="#6eaaff"/><stop offset="1" stop-color="#9a83ff"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3e6d"/><stop offset="1" stop-color="#111a34"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="url(#s)" stroke="#79baff" stroke-opacity=".42"/>
+  <path d="M20 17h18c9 0 15 6 15 15S47 47 38 47H20V17Zm9 8v14h8c4 0 7-3 7-7s-3-7-7-7h-8Z" fill="url(#g)"/>
+  <path d="M12 23v18" stroke="#4ee0e8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="14" cy="17" r="2" fill="#9beef4"/>
+</svg>
