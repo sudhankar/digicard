@@ -15,7 +15,7 @@ window.DIGICARD_CONFIG = {
   BUSINESS_NAME: "DIGICARD",
   BUSINESS_EMAIL: "", // For documentation/display only. Set the destination in your Web3Forms dashboard.
   WEB3FORMS_ACCESS_KEY: "", // Public Web3Forms access key from https://web3forms.com/; intentionally blank.
-  HCAPTCHA_REQUIRED: true, // Enable hCaptcha in the matching Web3Forms dashboard form settings.
+  HCAPTCHA_REQUIRED: false, // CAPTCHA removed from the customer-facing form; honeypot remains.
   ENQUIRY_MODE: "email", // Supported: "email", "whatsapp", "both". Email is the initial mode.
   WHATSAPP_NUMBER: "", // International digits only; do not include +, spaces or punctuation. Disabled by default.
   UPI_ID: "", // Example format: name@bank — enter only a real verified ID.

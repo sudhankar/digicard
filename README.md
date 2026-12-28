@@ -195,3 +195,11 @@ This project supports GitHub Pages project URLs such as `https://USERNAME.github
 The shared base path is derived from the loaded `js/config.js` URL, and internal CSS, JavaScript, JSON and image paths are resolved beneath that base. Upload the **contents** of this project folder to the repository root (so `index.html`, `css/`, `js/`, `assets/` and `data/` are directly at the top level), then choose **Settings → Pages → Deploy from a branch → main → /(root)**.
 
 For a different GitHub username/repository or a custom domain, update `SITE_URL` in `js/config.js`, the canonical/Open Graph URLs in `index.html`, and the URLs in `sitemap.xml` and `robots.txt`. The project contains a `.nojekyll` file at its root.
+
+
+## Demo gallery and form updates
+- Individual category sample websites are available in `demos/` (computer shop, restaurant, clinic, salon, coaching, real estate, photography, repair, wedding, engagement, birthday, anniversary, housewarming, grand opening, corporate and religious function).
+- Add another demo by duplicating a folder in `demos/`, editing its `index.html`, then adding a card in the Demo Gallery section of the root `index.html`.
+- CAPTCHA widgets have been removed from both forms. The honeypot field remains; configure provider-side spam controls/rate limits where available.
+- Product code, package and displayed price are selectable dropdowns in the enquiry form.
+- The storefront uses a white, blush-pink and berry-rose visual theme.

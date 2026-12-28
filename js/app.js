@@ -180,14 +180,41 @@
     openDialog($('#product-modal'));
   }
 
+  function populateEnquiryChoices(product, packageItem) {
+    const codeSelect = $('#enquiry-product-code');
+    const packageSelect = $('#enquiry-package');
+    const priceSelect = $('#enquiry-price');
+    const productOptions = state.products.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.id)} — ${escapeHTML(item.name)}</option>`).join('');
+    codeSelect.innerHTML = '<option value="">General enquiry / choose a product</option>' + productOptions;
+    const chosenCode = product?.id || packageItem?.productCode || '';
+    codeSelect.value = chosenCode;
+    const relevantPackages = state.pricing.filter(item => !item.productCode || !chosenCode || item.productCode === chosenCode);
+    packageSelect.innerHTML = '<option value="">Choose a package</option>' + relevantPackages.map(item => `<option value="${escapeHTML(item.name)} — ${escapeHTML(item.type)}" data-price="${Number(item.price)}" data-validity="${escapeHTML(item.validity || '')}">${escapeHTML(item.name)} — ${escapeHTML(item.type)}</option>`).join('');
+    if (packageItem) packageSelect.value = `${packageItem.name} — ${packageItem.type}`;
+    else if (product?.packageName) {
+      const match = [...packageSelect.options].find(option => option.value.startsWith(product.packageName));
+      if (match) packageSelect.value = match.value;
+    }
+    const currentProduct = getProduct(chosenCode);
+    const priceOptions = [];
+    if (currentProduct) priceOptions.push({ value: `${money(currentProduct.price)} / ${currentProduct.billingPeriod}`, label: `${money(currentProduct.price)} / ${currentProduct.billingPeriod}` });
+    [...packageSelect.options].slice(1).forEach(option => { if (option.dataset.price) priceOptions.push({ value: `${money(option.dataset.price)} / ${option.dataset.validity}`, label: `${money(option.dataset.price)} / ${option.dataset.validity}` }); });
+    priceSelect.innerHTML = '<option value="">Choose a displayed price</option>' + priceOptions.map(item => `<option value="${escapeHTML(item.value)}">${escapeHTML(item.label)}</option>`).join('');
+    const desiredPrice = packageItem ? `${money(packageItem.price)} / ${packageItem.validity}` : currentProduct ? `${money(currentProduct.price)} / ${currentProduct.billingPeriod}` : '';
+    if (desiredPrice) priceSelect.value = desiredPrice;
+    codeSelect.onchange = () => { state.selectedProduct = getProduct(codeSelect.value) || null; state.selectedPackage = null; populateEnquiryChoices(state.selectedProduct, null); };
+    packageSelect.onchange = () => {
+      const option = packageSelect.selectedOptions[0];
+      if (option?.dataset.price) { const candidate = `${money(option.dataset.price)} / ${option.dataset.validity}`; if ([...priceSelect.options].some(item => item.value === candidate)) priceSelect.value = candidate; }
+    };
+  }
+
   function openEnquiry(product, packageItem) {
     state.selectedProduct = product || null;
     state.selectedPackage = packageItem || null;
     const form = $('#enquiry-form');
     form.reset();
-    $('#enquiry-product-code').value = product?.id || packageItem?.productCode || '';
-    $('#enquiry-package').value = packageItem ? `${packageItem.name} — ${packageItem.type}` : (product?.packageName || '');
-    $('#enquiry-price').value = product ? `${money(product.price)} / ${product.billingPeriod}` : packageItem ? `${money(packageItem.price)} / ${packageItem.validity}` : '';
+    populateEnquiryChoices(product, packageItem);
     $('#enquiry-status').textContent = '';
     $('#enquiry-status').className = 'form-status';
     $('#enquiry-submit').disabled = false;
@@ -288,10 +315,6 @@
     const formData = new FormData(form);
     if (String(formData.get('botcheck') || '').trim()) return;
     const data = Object.fromEntries(formData.entries());
-    if (CONFIG.HCAPTCHA_REQUIRED !== false && !String(data['h-captcha-response'] || '').trim()) {
-      setFormStatus(status, 'Please complete the anti-spam CAPTCHA before sending this enquiry.', 'error');
-      return;
-    }
     const product = state.selectedProduct;
     const mode = selectedMode(product);
     const waUrl = whatsappHref(data);
@@ -335,10 +358,6 @@
     const formData = new FormData(form);
     if (String(formData.get('botcheck') || '').trim()) return;
     const data = Object.fromEntries(formData.entries());
-    if (CONFIG.HCAPTCHA_REQUIRED !== false && !String(data['h-captcha-response'] || '').trim()) {
-      setFormStatus($('#payment-status'), 'Please complete the anti-spam CAPTCHA before submitting this payment reference.', 'error');
-      return;
-    }
     data.payment_status = 'Pending Verification';
     const status = $('#payment-status');
     const submit = $('#payment-submit');

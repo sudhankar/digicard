@@ -1,3 +1,11 @@
-# Live demo collection
+# DIGICARD Sample Demo Collection
 
-No working customer demo URLs have been supplied yet. The product catalogue therefore uses clearly labelled concept preview artwork. To add a demo, create and test the real static page, deploy it, then set that product's `demoUrl` and `previewStatus: "live"` in `../data/products.json`. The storefront will not show a Live Demo action without a working URL.
+Each category has its own independent static demo page under this folder. These are concept samples, not customer websites or testimonials. Replace sample text with customer-approved information before publishing.
+
+## Add another category
+1. Duplicate any folder under `demos/` and rename it with a lowercase slug.
+2. Edit its `index.html` content and page title.
+3. Link it from the Demo Gallery in the root `index.html`.
+4. Commit the new folder and link to GitHub Pages.
+
+Shared visual styles are in `demos/assets/sample.css`.
