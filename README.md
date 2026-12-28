@@ -188,3 +188,10 @@ The project uses root-relative paths (`/css`, `/js`, `/data`, etc.). It works mo
 ## 12. Admin and future architecture
 
 The initial site is a static marketplace and has no secure admin login, customer dashboard, order database or payment verification backend. Product/pricing/customer management is performed by editing JSON files and redeploying. Do not present the static JSON editor as an authenticated admin panel. A future backend can add owner authentication, audit logs, order persistence, server-side payment verification and webhook processing without replacing the catalogue's current data model.
+
+## GitHub Pages deployment (project repository)
+
+This project supports GitHub Pages project URLs such as `https://USERNAME.github.io/REPOSITORY/`.
+The shared base path is derived from the loaded `js/config.js` URL, and internal CSS, JavaScript, JSON and image paths are resolved beneath that base. Upload the **contents** of this project folder to the repository root (so `index.html`, `css/`, `js/`, `assets/` and `data/` are directly at the top level), then choose **Settings → Pages → Deploy from a branch → main → /(root)**.
+
+For a different GitHub username/repository or a custom domain, update `SITE_URL` in `js/config.js`, the canonical/Open Graph URLs in `index.html`, and the URLs in `sitemap.xml` and `robots.txt`. The project contains a `.nojekyll` file at its root.

@@ -3,8 +3,15 @@
  * Replace placeholders with genuine details before accepting enquiries/payments.
  * Never add secret payment API credentials to frontend JavaScript.
  */
+// Resolve the deployed project root from this script URL. This supports GitHub
+// project pages (/<repo>/) as well as root-domain hosting.
+const digicardConfigScript = document.currentScript;
+window.DIGICARD_BASE_URL = digicardConfigScript
+  ? new URL('../', digicardConfigScript.src).href
+  : new URL('./', window.location.href).href;
+
 window.DIGICARD_CONFIG = {
-  SITE_URL: "https://example.com", // Replace with the deployed canonical origin; no trailing slash.
+  SITE_URL: "https://sudhankar.github.io/digicard", // Replace with the deployed canonical origin; no trailing slash.
   BUSINESS_NAME: "DIGICARD",
   BUSINESS_EMAIL: "", // For documentation/display only. Set the destination in your Web3Forms dashboard.
   WEB3FORMS_ACCESS_KEY: "", // Public Web3Forms access key from https://web3forms.com/; intentionally blank.

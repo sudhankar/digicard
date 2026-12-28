@@ -4,6 +4,7 @@
   const configPath = script?.dataset.config;
   const templateType = script?.dataset.template || 'business-card';
   const CONFIG = window.DIGICARD_CONFIG || {};
+  const BASE_URL = window.DIGICARD_BASE_URL || (script ? new URL('../', script.src).href : new URL('./', location.href).href);
   const root = document.getElementById('customer-root');
   if (!root || !configPath) return;
 
@@ -29,7 +30,7 @@
     setMeta('meta[property="og:type"]', 'content', 'website');
     setMeta('meta[property="og:url"]', 'content', location.href);
     setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
-    const image = safeUrl(data.ogImage) || safeUrl('/assets/og-image.png');
+    const image = safeUrl(data.ogImage) || new URL('assets/og-image.png', BASE_URL).href;
     if (image) {
       setMeta('meta[property="og:image"]', 'content', image);
       setMeta('meta[name="twitter:image"]', 'content', image);

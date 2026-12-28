@@ -2,8 +2,10 @@
   'use strict';
 
   const CONFIG = window.DIGICARD_CONFIG || {};
-  const PRODUCTS_URL = '/data/products.json';
-  const PRICING_URL = '/data/pricing.json';
+  const BASE_URL = window.DIGICARD_BASE_URL || new URL('../', document.currentScript.src).href;
+  const PRODUCTS_URL = new URL('data/products.json', BASE_URL).href;
+  const PRICING_URL = new URL('data/pricing.json', BASE_URL).href;
+  const assetUrl = path => new URL(String(path || '').replace(/^\/+/, ''), BASE_URL).href;
   const state = { products: [], pricing: [], category: 'all', query: '', priceRange: 'all', sort: 'featured', selectedProduct: null, selectedPackage: null, enquiryBusy: false, paymentBusy: false };
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -68,7 +70,7 @@
       <div class="product-preview">
         <span class="preview-badge">${escapeHTML(preview)}</span>
         ${availability ? '<span class="availability-dot" aria-label="Available"></span>' : ''}
-        <img src="/${escapeHTML(image.replace(/^\//, ''))}" alt="${escapeHTML(product.name)} design preview" loading="lazy" width="360" height="230">
+        <img src="${escapeHTML(assetUrl(image))}" alt="${escapeHTML(product.name)} design preview" loading="lazy" width="360" height="230">
       </div>
       <div class="product-body">
         <div class="product-kicker"><span>${escapeHTML(product.categoryLabel || product.category)}</span><span class="product-code">${escapeHTML(product.id)}</span></div>
@@ -163,7 +165,7 @@
     const previewImg = product.previewImage || 'assets/previews/business-card.svg';
     const renewal = product.renewalPrice != null ? money(product.renewalPrice) : 'Not set — confirm in writing before purchase.';
     return `<div class="modal-product-top">
-      <div class="modal-product-art"><img src="/${escapeHTML(previewImg.replace(/^\//, ''))}" alt="${escapeHTML(product.name)} concept preview" width="420" height="280"></div>
+      <div class="modal-product-art"><img src="${escapeHTML(assetUrl(previewImg))}" alt="${escapeHTML(product.name)} concept preview" width="420" height="280"></div>
       <div class="modal-product-info"><div class="product-kicker"><span>${escapeHTML(product.categoryLabel || product.category)}</span><span class="product-code">${escapeHTML(product.id)}</span></div><h2 id="product-modal-title">${escapeHTML(product.name)}</h2><p>${escapeHTML(product.description)}</p><div class="modal-price">${money(product.price)} <small>/ ${escapeHTML(product.billingPeriod || 'package')}</small></div><div class="modal-ctas"><button type="button" class="button button-primary" data-modal-request="${escapeHTML(product.id)}">Request this design <span>↗</span></button>${demoUrl ? `<a class="button button-quiet" href="${escapeHTML(demoUrl)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` : `<span class="preview-badge">${previewStatus}</span>`}</div></div>
     </div>
     <div class="detail-columns"><section><h3>What’s included</h3><ul class="detail-list">${(product.features || []).map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></section><section><h3>Customisation options</h3><ul class="detail-list">${(product.customization || []).map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></section><p class="detail-note"><strong>Validity:</strong> ${escapeHTML(product.billingPeriod || 'To be confirmed')} &nbsp;·&nbsp; <strong>Renewal:</strong> ${escapeHTML(renewal)}<br><strong>Additional charges:</strong> ${escapeHTML(product.additionalCharges || 'Any extra scope is quoted separately.')}<br><strong>Included updates:</strong> ${escapeHTML(product.includedUpdates || 'To be confirmed before ordering.')}</p></div>
