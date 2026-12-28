@@ -203,3 +203,8 @@ For a different GitHub username/repository or a custom domain, update `SITE_URL`
 - CAPTCHA widgets have been removed from both forms. The honeypot field remains; configure provider-side spam controls/rate limits where available.
 - Product code, package and displayed price are selectable dropdowns in the enquiry form.
 - The storefront uses a white, blush-pink and berry-rose visual theme.
+
+
+## Final visual and mobile polish
+
+The storefront now uses a blush background for the product finder and footer, clearer charcoal body text, higher-contrast labels and descriptions, and a single featured Business Plus plan. The hero, pricing and showcase CTAs use the updated conversion copy. On screens under 768px, hero buttons stack at full width, the heading is 32px, sections use 20px side gutters, and the product search controls stack without overflowing.

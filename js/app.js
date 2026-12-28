@@ -127,12 +127,12 @@
     if (!grid) return;
     if (!state.pricing.length) { grid.innerHTML = '<div class="empty-state">Pricing is not available right now.</div>'; return; }
     grid.innerHTML = state.pricing.map(item => `<article class="price-card ${item.highlight ? 'featured' : ''}">
-      ${item.highlight ? '<span class="price-featured-label">POPULAR CHOICE</span>' : ''}
+      ${item.highlight ? '<span class="price-featured-label">Most Popular</span>' : ''}
       <div class="price-type">${escapeHTML(item.type)}</div><h3>${escapeHTML(item.name)}</h3>
       <p class="price-amount">${money(item.price)}</p><div class="price-validity">${escapeHTML(item.validity)} validity</div>
       <div class="price-divider"></div><ul class="price-features">${(item.features || []).map(feature => `<li>${escapeHTML(feature)}</li>`).join('')}</ul>
       <p class="price-renewal">${escapeHTML(item.renewalTerms || 'Renewal terms to be confirmed.')}</p>
-      <button class="button ${item.highlight ? 'button-primary' : 'button-quiet'}" type="button" data-pricing-request="${escapeHTML(item.id)}">Choose package <span>↗</span></button>
+      <button class="button ${item.highlight ? 'button-primary' : 'button-quiet'}" type="button" data-pricing-request="${escapeHTML(item.id)}">${item.highlight ? 'Get Popular Plan' : 'Start Now'} <span>↗</span></button>
     </article>`).join('');
   }
 
