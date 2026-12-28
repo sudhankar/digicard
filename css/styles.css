@@ -777,3 +777,61 @@ body { color: #111827; background-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .hero-devices { animation: none !important; }
 }
+
+
+/* Final screenshot-specific readability and spacing refinements */
+.trust-strip {
+  background: #fff5f7;
+  border-block: 1px solid #fbcfe8;
+}
+.trust-items { min-height: 82px; gap: 22px; }
+.trust-items > div { color: #374151; font-size: 13px; font-weight: 650; line-height: 1.45; }
+.trust-icon { flex: 0 0 30px; width: 30px; height: 30px; border-color: #f3b4d3; color: #9d174d; background: #fff; font-size: 16px; }
+.hero-bottomline { color: #6b2147; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.hero-proof p { color: #4b5563; font-size: 12px; line-height: 1.65; }
+.hero-proof strong { color: #111827; font-size: 12px; }
+
+/* FAQ: give the accordion its own breathing room and prevent text touching borders. */
+.faq-grid { grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 6vw, 76px); align-items: start; }
+.faq-intro { min-width: 0; }
+.faq-list {
+  min-width: 0;
+  padding: 0 24px;
+  border: 1px solid #fbcfe8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 30px -18px rgba(190,24,93,.18);
+  overflow: hidden;
+}
+.faq-list details { padding: 0 4px; border-bottom: 1px solid #fce7f3; }
+.faq-list details:last-child { border-bottom: 0; }
+.faq-list summary { min-height: 58px; padding: 17px 2px; gap: 16px; color: #1f2937; font-size: 13px; line-height: 1.55; }
+.faq-list summary span { flex: 0 0 auto; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff1f2; color: #9d174d; }
+.faq-list details p { max-width: none; margin: 0 28px 20px 2px; color: #4b5563; font-size: 13px; line-height: 1.75; overflow-wrap: break-word; }
+.faq-list code, .pricing-note code { color: #831843; background: #fff1f2; padding: 1px 4px; border-radius: 4px; }
+
+/* The lower contact panel is also lightened so small text stays readable. */
+.contact-panel {
+  border: 1px solid #fbcfe8;
+  background: radial-gradient(ellipse at 82% 22%, rgba(252,231,243,.95), transparent 45%), linear-gradient(120deg,#fff5f7,#ffffff 78%);
+  box-shadow: 0 14px 38px -22px rgba(190,24,93,.22);
+}
+.contact-panel h2 { color: #111827; }
+.contact-panel p { color: #4b5563; font-size: 13px; line-height: 1.8; }
+.contact-label { color: #831843; }
+.contact-side small { color: #4b5563; font-size: 11px; line-height: 1.65; }
+.contact-mail-icon { color: #9d174d; background: #fff; border: 1px solid #fbcfe8; }
+
+@media (max-width: 767px) {
+  .trust-items { min-height: 0; grid-template-columns: 1fr 1fr; gap: 13px 12px; padding: 16px 0; }
+  .trust-items > div { align-items: flex-start; font-size: 12px; }
+  .trust-icon { flex-basis: 28px; width: 28px; height: 28px; }
+  .faq-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .faq-list { width: 100%; padding: 0 16px; border-radius: 15px; }
+  .faq-list details { padding: 0 2px; }
+  .faq-list summary { min-height: 58px; padding: 16px 0; font-size: 13px; }
+  .faq-list details p { margin: 0 28px 18px 0; font-size: 13px; line-height: 1.75; }
+  .contact-panel { background: linear-gradient(145deg,#fff1f2,#fff 72%); }
+  .contact-panel p { color: #4b5563; }
+  .contact-label, .contact-side small { color: #4b5563; }
+}

@@ -1,11 +1,14 @@
-# DIGICARD Sample Demo Collection
+# DIGICARD — Individual Sample Websites
 
-Each category has its own independent static demo page under this folder. These are concept samples, not customer websites or testimonials. Replace sample text with customer-approved information before publishing.
+The 16 category folders are independent, responsive sample websites. They intentionally use different page compositions, typography, colour systems and interaction patterns (for example: technology catalogue, restaurant menu, clinic appointment layout, photography portfolio, property listings, wedding invitation, birthday party and conference programme). They are not one generic layout with colour changes.
 
-## Add another category
-1. Duplicate any folder under `demos/` and rename it with a lowercase slug.
-2. Edit its `index.html` content and page title.
-3. Link it from the Demo Gallery in the root `index.html`.
-4. Commit the new folder and link to GitHub Pages.
+All names, prices, dates, addresses and service details in these samples are illustrative placeholders. They are not real client websites, verified businesses, reviews, certifications or actual event bookings. Replace them with owner-approved information before publishing a customer site. Sample forms display a preview-only message and do not transmit data.
 
-Shared visual styles are in `demos/assets/sample.css`.
+## Add another sample category
+1. Create a new folder under `demos/` using a lowercase slug.
+2. Add an independent `index.html` with a unique layout and a `body` class.
+3. Link `../assets/sample.css` and `../assets/sample.js` from the new page.
+4. Add the gallery card to the main `index.html`.
+5. Test the page on desktop and mobile before committing.
+
+Shared foundations live in `assets/sample.css`; category-specific rules are grouped under each demo's body class. Keep the individual page structure unique to its industry.

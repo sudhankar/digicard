@@ -208,3 +208,8 @@ For a different GitHub username/repository or a custom domain, update `SITE_URL`
 ## Final visual and mobile polish
 
 The storefront now uses a blush background for the product finder and footer, clearer charcoal body text, higher-contrast labels and descriptions, and a single featured Business Plus plan. The hero, pricing and showcase CTAs use the updated conversion copy. On screens under 768px, hero buttons stack at full width, the heading is 32px, sections use 20px side gutters, and the product search controls stack without overflowing.
+
+
+## Sixteen distinct category demos
+
+The `demos/` directory contains 16 independently browsable, category-specific sample websites. Their page structures and visual treatments vary by industry (for example, a computer catalogue, restaurant menu, clinic appointment page, coaching programme, real-estate listings, photography portfolio and multiple event invitation styles). They are illustrative demos only. Names, dates, prices, property listings, services and event details are placeholders and must be replaced with owner-approved content before publishing. Demo forms are preview-only and do not transmit data. See `demos/README.md` for adding more categories.
