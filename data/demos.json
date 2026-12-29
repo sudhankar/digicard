@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:26:44.596Z",
+  "generatedAt": "2026-12-29T06:56:17.139Z",
   "categories": [
     {
       "id": "computer-shop",
@@ -159,7 +159,7 @@
       "url": "demos/birthday/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     },
     {
       "id": "housewarming-01",
@@ -173,7 +173,7 @@
       "url": "demos/housewarming/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     },
     {
       "id": "wedding-01",
@@ -187,7 +187,7 @@
       "url": "demos/wedding/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     },
     {
       "id": "doctor-clinic-01",
@@ -201,7 +201,7 @@
       "url": "demos/doctor-clinic/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/doctor-clinic.png"
+      "ogImage": "assets/og-cards/doctor-clinic-share-v2.jpg"
     },
     {
       "id": "real-estate-01",
@@ -215,7 +215,7 @@
       "url": "demos/real-estate/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/real-estate.png"
+      "ogImage": "assets/og-cards/real-estate-share-v2.jpg"
     },
     {
       "id": "grand-opening-01",
@@ -229,7 +229,7 @@
       "url": "demos/grand-opening/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     },
     {
       "id": "repair-services-01",
@@ -243,7 +243,7 @@
       "url": "demos/repair-services/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/repair-services.png"
+      "ogImage": "assets/og-cards/repair-services-share-v2.jpg"
     },
     {
       "id": "photographer-01",
@@ -257,7 +257,7 @@
       "url": "demos/photographer/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/photographer.png"
+      "ogImage": "assets/og-cards/photographer-share-v2.jpg"
     },
     {
       "id": "corporate-event-01",
@@ -271,7 +271,7 @@
       "url": "demos/corporate-event/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     },
     {
       "id": "salon-01",
@@ -285,7 +285,7 @@
       "url": "demos/salon/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/salon.png"
+      "ogImage": "assets/og-cards/salon-share-v2.jpg"
     },
     {
       "id": "computer-shop-01",
@@ -299,7 +299,7 @@
       "url": "demos/computer-shop/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/computer-shop.png"
+      "ogImage": "assets/og-cards/computer-shop-share-v2.jpg"
     },
     {
       "id": "computer-shop-workstation-02",
@@ -312,7 +312,7 @@
       "category": "computer-shop",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/computer-shop.png",
+      "ogImage": "assets/og-cards/computer-shop-share-v2.jpg",
       "url": "demos/computer-shop/workstation/index.html"
     },
     {
@@ -327,7 +327,7 @@
       "url": "demos/religious-function/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     },
     {
       "id": "coaching-01",
@@ -341,7 +341,7 @@
       "url": "demos/coaching/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/coaching.png"
+      "ogImage": "assets/og-cards/coaching-share-v2.jpg"
     },
     {
       "id": "restaurant-01",
@@ -355,7 +355,7 @@
       "url": "demos/restaurant/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/restaurant.png"
+      "ogImage": "assets/og-cards/restaurant-share-v2.jpg"
     },
     {
       "id": "engagement-01",
@@ -369,7 +369,7 @@
       "url": "demos/engagement/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     },
     {
       "id": "anniversary-01",
@@ -383,7 +383,7 @@
       "url": "demos/anniversary/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events.png"
+      "ogImage": "assets/og-cards/events-share-v2.jpg"
     }
   ]
 }

@@ -264,6 +264,28 @@ The demo gallery and the “Find your perfect fit” preview browser are loaded 
 
 To add a completely new category, first add its metadata to `data/demo-categories.json`, then add one or more matching demo folders and run the catalogue builder. Keep the `productCategory` and `productCode` aligned with `data/products.json` and `data/pricing.json`. GitHub Pages cannot enumerate arbitrary folders in a browser at runtime; the generated JSON catalogue is the static-host-compatible index, so rerunning this script after adding folders is required.
 
+### WhatsApp / Open Graph preview for every demo
+
+Every demo page must contain static Open Graph and Twitter metadata in its initial HTML. The catalogue builder now generates these tags for all nested `demos/**/demo.json` entries whenever `node tools/build-demo-catalog.js` or `node tools/build-site.js` runs. It resolves each `ogImage` from the project root, checks that the local image exists, and writes absolute HTTPS `og:image`, `og:image:secure_url`, MIME type, dimensions, alt text, canonical URL and Twitter large-card tags.
+
+Use a publicly accessible 1200×630 JPG/PNG/WebP for each demo. Prefer JPG for compact social images. Example in `demos/doctor-clinic/demo.json`:
+
+```json
+{
+  "id": "doctor-clinic-01",
+  "name": "Aurelia Care — Clinic Website",
+  "category": "doctor-clinic",
+  "ogTitle": "Aurelia Care — Clinic Website",
+  "ogDescription": "A clinic website with doctor profile, specialties and appointment enquiry.",
+  "ogImage": "assets/og-cards/doctor-clinic-share-v2.jpg",
+  "ogImageAlt": "Aurelia Care clinic website preview"
+}
+```
+
+After deploying, open the `og:image` URL directly in a browser first. If the image opens publicly, test the exact page URL in [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/) and use **Scrape Again** to refresh Meta's cached copy. Meta documents that the debugger shows scraped tags and can trigger a fresh scrape; it also notes that images are cached by URL, so use a new image filename when replacing an image. WhatsApp may retain its own preview cache, so after deployment share the page again; for a quick cache-bypass test, add a harmless query such as `?share=2` to the shared page URL.
+
+For the Doctor & Clinic demo, the new image path is `assets/og-cards/doctor-clinic-share-v2.jpg`. Do not use a relative `og:image` URL in HTML; the generated tag must be an absolute `https://` URL. If using branch-based GitHub Pages instead of the included Actions workflow, run `node tools/build-demo-catalog.js` locally after adding a demo and commit the generated HTML plus `data/demos.json`.
+
 ### Visiting-card Open Graph image for business websites
 
 Every business sample has Open Graph and Twitter `summary_large_image` metadata pointing to a 1200×630 share image in `assets/og-cards/`. For an actual client business-card or business website, set that customer's `ogImage` in the route's `config.json` to an absolute HTTPS image URL or a project-root-relative image path (for example `assets/clients/sgk-computers-card.png`). Run `node tools/build-customer-meta.js` after adding/updating client routes. It writes static OG tags into each client `index.html`, because many social crawlers read the initial HTML and do not reliably execute JavaScript. Use a real visiting-card graphic with permission from the customer. The reusable customer renderer falls back to `assets/og-card-template.png` if no customer image has been configured.
