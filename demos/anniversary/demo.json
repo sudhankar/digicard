@@ -1,0 +1,13 @@
+{
+  "id": "anniversary-01",
+  "name": "Together, Always — Anniversary Invite",
+  "category": "anniversary",
+  "description": "An anniversary celebration invitation website.",
+  "url": "demos/anniversary/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-001",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}

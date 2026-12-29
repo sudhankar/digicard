@@ -1,0 +1,13 @@
+{
+  "id": "salon-01",
+  "name": "Maison Belle — Beauty Studio",
+  "category": "salon",
+  "description": "A salon website with services, stylist profiles and booking enquiry.",
+  "url": "demos/salon/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/salon.png"
+}

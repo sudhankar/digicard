@@ -1,0 +1,13 @@
+{
+  "id": "real-estate-01",
+  "name": "Aurum Estates — Property Showcase",
+  "category": "real-estate",
+  "description": "A real estate website with featured properties and enquiry journeys.",
+  "url": "demos/real-estate/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/real-estate.png"
+}

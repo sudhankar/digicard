@@ -1,0 +1,13 @@
+{
+  "id": "grand-opening-01",
+  "name": "Aurum Studio — Grand Opening",
+  "category": "grand-opening",
+  "description": "A grand opening event invitation website.",
+  "url": "demos/grand-opening/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-001",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}

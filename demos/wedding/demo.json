@@ -1,0 +1,13 @@
+{
+  "id": "wedding-01",
+  "name": "Aarav & Meera — Wedding Invitation",
+  "category": "wedding",
+  "description": "An elegant wedding invitation website with schedule, venue and RSVP.",
+  "url": "demos/wedding/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-002",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}

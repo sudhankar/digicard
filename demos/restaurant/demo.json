@@ -1,0 +1,13 @@
+{
+  "id": "restaurant-01",
+  "name": "The Copper Table — Dining Experience",
+  "category": "restaurant",
+  "description": "A restaurant website with menu, reservations and location showcase.",
+  "url": "demos/restaurant/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/restaurant.png"
+}

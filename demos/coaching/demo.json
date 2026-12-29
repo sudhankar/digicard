@@ -1,0 +1,13 @@
+{
+  "id": "coaching-01",
+  "name": "Summit Academy — Learning Portal",
+  "category": "coaching",
+  "description": "A coaching institute website with courses, faculty, results and admissions.",
+  "url": "demos/coaching/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/coaching.png"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "computer-shop-workstation-02",
+  "name": "Nexbyte Labs — Workstation Studio",
+  "category": "computer-shop",
+  "description": "A second, distinct computer-store website focused on custom workstations, creator PCs and performance builds.",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/computer-shop.png"
+}

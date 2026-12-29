@@ -1,0 +1,13 @@
+{
+  "id": "doctor-clinic-01",
+  "name": "Aurelia Care — Clinic Website",
+  "category": "doctor-clinic",
+  "description": "A clinic website with doctor profile, specialties and appointment enquiry.",
+  "url": "demos/doctor-clinic/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/doctor-clinic.png"
+}

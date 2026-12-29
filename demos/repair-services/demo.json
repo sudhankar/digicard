@@ -1,0 +1,13 @@
+{
+  "id": "repair-services-01",
+  "name": "Fixwell Services — Repair Website",
+  "category": "repair-services",
+  "description": "An appliance and electronics repair service website.",
+  "url": "demos/repair-services/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/repair-services.png"
+}

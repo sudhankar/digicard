@@ -1,0 +1,13 @@
+{
+  "id": "photographer-01",
+  "name": "Frame & Light — Photography Portfolio",
+  "category": "photographer",
+  "description": "A photography portfolio with gallery, packages and contact.",
+  "url": "demos/photographer/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/photographer.png"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "birthday-01",
+  "name": "A Celebration for Anaya — Birthday Invite",
+  "category": "birthday",
+  "description": "A cheerful birthday celebration invitation.",
+  "url": "demos/birthday/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-001",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}

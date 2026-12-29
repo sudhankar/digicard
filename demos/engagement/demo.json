@@ -1,0 +1,13 @@
+{
+  "id": "engagement-01",
+  "name": "The Ring Ceremony — Engagement Invitation",
+  "category": "engagement",
+  "description": "A refined engagement ceremony invitation page.",
+  "url": "demos/engagement/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-002",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}

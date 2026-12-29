@@ -1,0 +1,13 @@
+{
+  "id": "computer-shop-01",
+  "name": "Nexbyte Computers — Flagship",
+  "category": "computer-shop",
+  "description": "Computer and laptop sales, custom builds and repair support.",
+  "url": "demos/computer-shop/index.html",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/computer-shop.png"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "housewarming-01",
+  "name": "A New Beginning — Housewarming Invite",
+  "category": "housewarming",
+  "description": "A Griha Pravesh invitation website with venue details.",
+  "url": "demos/housewarming/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-001",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}

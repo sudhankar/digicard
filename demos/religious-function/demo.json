@@ -1,0 +1,13 @@
+{
+  "id": "religious-function-01",
+  "name": "Shubh Aarambh — Spiritual Gathering",
+  "category": "religious-function",
+  "description": "A traditional religious function invitation website.",
+  "url": "demos/religious-function/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-001",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}

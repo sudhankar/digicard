@@ -1,0 +1,13 @@
+{
+  "id": "corporate-event-01",
+  "name": "Future Forward — Corporate Summit",
+  "category": "corporate-event",
+  "description": "A corporate conference website with agenda and registration.",
+  "url": "demos/corporate-event/index.html",
+  "productCategory": "event-invitation",
+  "productCode": "DC-EVT-002",
+  "previewImage": "assets/previews/event-signature.svg",
+  "status": "live-demo",
+  "hasBusinessCardOG": false,
+  "ogImage": "assets/og-cards/events.png"
+}
