@@ -1,0 +1,59 @@
+name: DIGICARD Auto Catalogue and Pages Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build catalogue and website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Scan demo folders, generate catalogue and OG metadata, and build site
+        run: node tools/build-site.js
+
+      - name: Verify generated catalogue and Pages output
+        run: |
+          test -f dist/index.html
+          test -f dist/data/demos.json
+          test -f dist/.nojekyll
+          node -e "const c=require('./dist/data/demos.json'); if(!Array.isArray(c.demos)||!Array.isArray(c.categories)) process.exit(1); console.log('Verified '+c.demos.length+' demos across '+c.categories.length+' categories.');"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload deployable website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: Publish website to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
