@@ -5,8 +5,9 @@
   const BASE_URL = window.DIGICARD_BASE_URL || new URL('../', document.currentScript.src).href;
   const PRODUCTS_URL = new URL('data/products.json', BASE_URL).href;
   const PRICING_URL = new URL('data/pricing.json', BASE_URL).href;
+  const DEMOS_URL = new URL('data/demos.json', BASE_URL).href;
   const assetUrl = path => new URL(String(path || '').replace(/^\/+/, ''), BASE_URL).href;
-  const state = { products: [], pricing: [], category: 'all', query: '', priceRange: 'all', sort: 'featured', selectedProduct: null, selectedPackage: null, enquiryBusy: false, paymentBusy: false };
+  const state = { products: [], pricing: [], demoCategories: [], demos: [], category: 'all', query: '', priceRange: 'all', sort: 'featured', galleryCategory: 'all', storeDemoCategory: 'all', selectedProduct: null, selectedPackage: null, selectedDemo: null, enquiryBusy: false, paymentBusy: false };
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -30,6 +31,19 @@
   }
 
   async function loadJSON(path) {
+    // Browsers block fetch(file://...json) for local double-click previews.
+    // The build step embeds the current JSON catalogue in index.html for this mode.
+    if (window.location.protocol === 'file:') {
+      const inlineNode = document.getElementById('digicard-local-preview-data');
+      if (!inlineNode) throw new Error('Local preview data is missing. Run tools\\build-site.js or use START-LOCAL-PREVIEW.bat.');
+      const bundle = JSON.parse(inlineNode.textContent || '{}');
+      const pathname = String(path);
+      if (pathname.includes('products.json')) return bundle.products || [];
+      if (pathname.includes('pricing.json')) return bundle.pricing || [];
+      if (pathname.includes('demo-categories.json')) return bundle.categories || [];
+      if (pathname.includes('demos.json')) return { categories: bundle.categories || [], demos: bundle.demos || [] };
+      throw new Error(`No embedded local preview data for ${pathname}`);
+    }
     const response = await fetch(path, { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`Could not load ${path} (${response.status}).`);
     return response.json();
@@ -61,9 +75,63 @@
     items.forEach(item => observer.observe(item));
   }
 
+  function getDemoCategory(id) { return state.demoCategories.find(item => item.id === id); }
+
+  function getDemo(id) { return state.demos.find(item => item.id === id); }
+
+  function demosForCategory(categoryId) { return state.demos.filter(item => categoryId === 'all' || item.category === categoryId); }
+
+  function fillDemoCategorySelect(select, selected = 'all', includeAll = true) {
+    if (!select) return;
+    const counts = state.demos.reduce((acc, item) => { acc[item.category] = (acc[item.category] || 0) + 1; return acc; }, {});
+    const options = includeAll ? '<option value="all">All categories</option>' : '<option value="">Choose category</option>';
+    select.innerHTML = options + state.demoCategories.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)} (${counts[item.id] || 0})</option>`).join('');
+    if ([...select.options].some(option => option.value === selected)) select.value = selected;
+  }
+
+  function priceForDemo(demo) {
+    const pkg = state.pricing.find(item => item.productCode === demo.productCode && item.availability === 'available');
+    return pkg ? `${money(pkg.price)} / ${pkg.validity} · ${pkg.name}` : 'Price confirmed with package selection';
+  }
+
+  function renderDemoCard(demo, compact = false) {
+    const category = getDemoCategory(demo.category) || demo;
+    const preview = demo.previewImage ? assetUrl(demo.previewImage) : '';
+    const isBusiness = demo.group === 'business' || category.group === 'business';
+    const ogBadge = (demo.hasBusinessCardOG ?? category.hasBusinessCardOG) ? '<span class="demo-og-pill">Visiting-card OG preview</span>' : '<span class="demo-og-pill">Social preview included</span>';
+    return `<article class="demo-gallery-card demo-registry-card reveal">
+      <div class="demo-card-visual" aria-hidden="true"><span class="demo-visual-monogram">${escapeHTML((category.name || demo.name || 'D').slice(0,1).toUpperCase())}</span><span class="demo-visual-lines"><i></i><i></i><i></i></span><small>${isBusiness ? 'BUSINESS WEBSITE' : 'EVENT EXPERIENCE'}</small></div>
+      <div class="demo-card-type">${escapeHTML(category.name || category.id)} · ${isBusiness ? 'Business' : 'Event'}</div>
+      <strong>${escapeHTML(demo.name)}</strong><p>${escapeHTML(demo.description || category.description || '')}</p>
+      <div class="demo-meta-row">${ogBadge}<span class="demo-price-hint">${escapeHTML(priceForDemo(demo))}</span></div>
+      <div class="demo-card-actions"><a class="button button-secondary" href="${escapeHTML(assetUrl(demo.url))}" target="_blank" rel="noopener noreferrer">View Preview ↗</a><button class="button button-primary" type="button" data-request-demo="${escapeHTML(demo.id)}">Choose This Design</button></div>
+    </article>`;
+  }
+
+  function renderDemoGrid(target, categoryId, countTarget) {
+    if (!target) return;
+    const list = demosForCategory(categoryId);
+    target.innerHTML = list.length ? list.map(demo => renderDemoCard(demo)).join('') : '<div class="empty-state"><strong>No demos in this category yet.</strong><p>Add a demo folder and demo.json file, then regenerate the catalogue.</p></div>';
+    if (countTarget) countTarget.textContent = `${list.length} ${list.length === 1 ? 'design' : 'designs'} available`;
+    target.querySelectorAll('.reveal').forEach(item => item.classList.add('is-visible'));
+  }
+
+  function renderDemoBrowsers() {
+    fillDemoCategorySelect($('#gallery-category-select'), state.galleryCategory);
+    fillDemoCategorySelect($('#store-demo-category'), state.storeDemoCategory);
+    renderDemoGrid($('#demo-gallery-grid'), state.galleryCategory, $('#gallery-results-count'));
+    renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory);
+  }
+
+  function renderRelatedDemos(product) {
+    const related = state.demos.filter(item => item.productCategory === product.category || item.productCode === product.id);
+    if (!related.length) return '';
+    return `<section class="related-demo-section"><div class="related-demo-heading"><h3>Explore ${escapeHTML(product.categoryLabel || 'related')} samples</h3><span>${related.length} ${related.length === 1 ? 'design' : 'designs'}</span></div><div class="related-demo-list">${related.map(item => `<a href="${escapeHTML(assetUrl(item.url))}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.name)} <span>Preview ↗</span></a>`).join('')}</div></section>`;
+  }
+
   function renderProductCard(product) {
     const preview = product.previewStatus === 'live' && safeDemoUrl(product.demoUrl) ? 'Live Demo' : 'Concept Preview';
-    const image = product.previewImage || '/assets/previews/business-card.svg';
+    const image = product.previewImage || 'assets/previews/business-card.svg';
     const priceLabel = money(product.price);
     const availability = product.availability === 'available';
     return `<article class="product-card">
@@ -118,7 +186,12 @@
       chip.classList.toggle('active', active);
       chip.setAttribute('aria-pressed', String(active));
     });
-    const counts = state.products.reduce((acc, product) => { if (product.availability === 'available') acc[product.category] = (acc[product.category] || 0) + 1; return acc; }, {});
+    const productCounts = state.products.reduce((acc, product) => { if (product.availability === 'available') acc[product.category] = (acc[product.category] || 0) + 1; return acc; }, {});
+    const counts = state.demos.length ? {
+      'business-card': state.demos.filter(item => item.group === 'business' && item.hasBusinessCardOG).length,
+      'mini-website': state.demos.filter(item => item.productCategory === 'mini-website').length,
+      'event-invitation': state.demos.filter(item => item.productCategory === 'event-invitation').length
+    } : productCounts;
     $$('[data-count]').forEach(node => { node.textContent = `${counts[node.dataset.count] || 0} DESIGNS`; });
   }
 
@@ -130,7 +203,7 @@
       ${item.highlight ? '<span class="price-featured-label">Most Popular</span>' : ''}
       <div class="price-type">${escapeHTML(item.type)}</div><h3>${escapeHTML(item.name)}</h3>
       <p class="price-amount">${money(item.price)}</p><div class="price-validity">${escapeHTML(item.validity)} validity</div>
-      <div class="price-divider"></div><ul class="price-features">${(item.features || []).map(feature => `<li>${escapeHTML(feature)}</li>`).join('')}</ul>
+      <div class="price-divider"></div>${(() => { const product = getProduct(item.productCode); const cats = product ? state.demoCategories.filter(cat => cat.productCategory === product.category) : []; return cats.length ? `<div class="price-demo-categories">Suitable for ${cats.length} demo categories · <a href="#store">Browse samples ↗</a></div>` : ''; })()}<ul class="price-features">${(item.features || []).map(feature => `<li>${escapeHTML(feature)}</li>`).join('')}</ul>
       <p class="price-renewal">${escapeHTML(item.renewalTerms || 'Renewal terms to be confirmed.')}</p>
       <button class="button ${item.highlight ? 'button-primary' : 'button-quiet'}" type="button" data-pricing-request="${escapeHTML(item.id)}">${item.highlight ? 'Get Popular Plan' : 'Start Now'} <span>↗</span></button>
     </article>`).join('');
@@ -169,7 +242,7 @@
       <div class="modal-product-info"><div class="product-kicker"><span>${escapeHTML(product.categoryLabel || product.category)}</span><span class="product-code">${escapeHTML(product.id)}</span></div><h2 id="product-modal-title">${escapeHTML(product.name)}</h2><p>${escapeHTML(product.description)}</p><div class="modal-price">${money(product.price)} <small>/ ${escapeHTML(product.billingPeriod || 'package')}</small></div><div class="modal-ctas"><button type="button" class="button button-primary" data-modal-request="${escapeHTML(product.id)}">Request this design <span>↗</span></button>${demoUrl ? `<a class="button button-quiet" href="${escapeHTML(demoUrl)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` : `<span class="preview-badge">${previewStatus}</span>`}</div></div>
     </div>
     <div class="detail-columns"><section><h3>What’s included</h3><ul class="detail-list">${(product.features || []).map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></section><section><h3>Customisation options</h3><ul class="detail-list">${(product.customization || []).map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></section><p class="detail-note"><strong>Validity:</strong> ${escapeHTML(product.billingPeriod || 'To be confirmed')} &nbsp;·&nbsp; <strong>Renewal:</strong> ${escapeHTML(renewal)}<br><strong>Additional charges:</strong> ${escapeHTML(product.additionalCharges || 'Any extra scope is quoted separately.')}<br><strong>Included updates:</strong> ${escapeHTML(product.includedUpdates || 'To be confirmed before ordering.')}</p></div>
-    <div class="modal-ctas" style="margin-top:20px"><button type="button" class="button button-quiet" data-payment-product="${escapeHTML(product.id)}">View payment instructions <span>↗</span></button><span class="customer-note">Payment is manual and remains pending until verified.</span></div>`;
+    <div class="modal-ctas" style="margin-top:20px"><button type="button" class="button button-quiet" data-payment-product="${escapeHTML(product.id)}">View payment instructions <span>↗</span></button><span class="customer-note">Payment is manual and remains pending until verified.</span></div>${renderRelatedDemos(product)}`;
   }
 
   function openProduct(id) {
@@ -180,10 +253,20 @@
     openDialog($('#product-modal'));
   }
 
-  function populateEnquiryChoices(product, packageItem) {
+  function populateEnquiryChoices(product, packageItem, demoItem = null) {
+    state.selectedDemo = demoItem || null;
     const codeSelect = $('#enquiry-product-code');
     const packageSelect = $('#enquiry-package');
     const priceSelect = $('#enquiry-price');
+    const demoCategorySelect = $('#enquiry-demo-category');
+    const demoSelect = $('#enquiry-demo-design');
+    fillDemoCategorySelect(demoCategorySelect, demoItem?.category || demoCategorySelect?.value || '', false);
+    const activeDemoCategory = demoItem?.category || demoCategorySelect?.value || '';
+    const matchingDemos = state.demos.filter(item => !activeDemoCategory || item.category === activeDemoCategory);
+    if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + matchingDemos.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('');
+    if (demoItem && demoSelect) demoSelect.value = demoItem.id;
+    const businessType = $('#enquiry-business-type');
+    if (businessType && demoItem) businessType.value = (getDemoCategory(demoItem.category)?.name || demoItem.category);
     const productOptions = state.products.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.id)} — ${escapeHTML(item.name)}</option>`).join('');
     codeSelect.innerHTML = '<option value="">General enquiry / choose a product</option>' + productOptions;
     const chosenCode = product?.id || packageItem?.productCode || '';
@@ -207,14 +290,34 @@
       const option = packageSelect.selectedOptions[0];
       if (option?.dataset.price) { const candidate = `${money(option.dataset.price)} / ${option.dataset.validity}`; if ([...priceSelect.options].some(item => item.value === candidate)) priceSelect.value = candidate; }
     };
+    if (demoCategorySelect) demoCategorySelect.onchange = () => {
+      const selectedCategory = demoCategorySelect.value;
+      const category = getDemoCategory(selectedCategory);
+      if (businessType && category) businessType.value = category.name;
+      const list = state.demos.filter(item => item.category === selectedCategory);
+      if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + list.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('');
+      state.selectedDemo = null;
+    };
+    if (demoSelect) demoSelect.onchange = () => {
+      const selected = getDemo(demoSelect.value) || null;
+      state.selectedDemo = selected;
+      if (selected) {
+        const selectedProduct = getProduct(selected.productCode) || state.products.find(item => item.category === selected.productCategory) || product || null;
+        const selectedPackage = selectedProduct ? state.pricing.find(item => item.productCode === selectedProduct.id && item.availability === 'available') || null : null;
+        populateEnquiryChoices(selectedProduct, selectedPackage, selected);
+        state.selectedProduct = selectedProduct;
+        state.selectedPackage = selectedPackage;
+      }
+    };
   }
 
-  function openEnquiry(product, packageItem) {
+  function openEnquiry(product, packageItem, demoItem = null) {
     state.selectedProduct = product || null;
     state.selectedPackage = packageItem || null;
+    state.selectedDemo = demoItem || null;
     const form = $('#enquiry-form');
     form.reset();
-    populateEnquiryChoices(product, packageItem);
+    populateEnquiryChoices(product, packageItem, demoItem);
     $('#enquiry-status').textContent = '';
     $('#enquiry-status').className = 'form-status';
     $('#enquiry-submit').disabled = false;
@@ -315,6 +418,11 @@
     const formData = new FormData(form);
     if (String(formData.get('botcheck') || '').trim()) return;
     const data = Object.fromEntries(formData.entries());
+    const submittedDemo = getDemo(data.selected_demo) || state.selectedDemo;
+    if (submittedDemo) {
+      data.selected_demo = submittedDemo.name;
+      data.demo_category = getDemoCategory(submittedDemo.category)?.name || submittedDemo.category;
+    }
     const product = state.selectedProduct;
     const mode = selectedMode(product);
     const waUrl = whatsappHref(data);
@@ -384,6 +492,17 @@
     $('#product-search')?.addEventListener('input', event => { state.query = event.target.value; renderProducts(); });
     $('#price-filter')?.addEventListener('change', event => { state.priceRange = event.target.value; renderProducts(); });
     $('#sort-products')?.addEventListener('change', event => { state.sort = event.target.value; renderProducts(); });
+    $('#gallery-category-select')?.addEventListener('change', event => { state.galleryCategory = event.target.value; renderDemoGrid($('#demo-gallery-grid'), state.galleryCategory, $('#gallery-results-count')); });
+    $('#store-demo-category')?.addEventListener('change', event => { state.storeDemoCategory = event.target.value; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory); });
+    ['#demo-gallery-grid', '#store-demo-preview-grid'].forEach(selector => $(selector)?.addEventListener('click', event => {
+      const button = event.target.closest('[data-request-demo]');
+      if (!button) return;
+      const demo = getDemo(button.dataset.requestDemo);
+      if (!demo) return;
+      const product = getProduct(demo.productCode) || state.products.find(item => item.category === demo.productCategory) || null;
+      const packageItem = state.pricing.find(item => product && item.productCode === product.id && item.availability === 'available') || null;
+      openEnquiry(product, packageItem, demo);
+    }));
     $$('.filter-chip').forEach(chip => chip.addEventListener('click', () => { state.category = chip.dataset.filter; renderProducts(); }));
     $$('[data-category-link]').forEach(link => link.addEventListener('click', () => { state.category = link.dataset.categoryLink; setTimeout(renderProducts, 0); }));
     $('#product-grid')?.addEventListener('pointermove', event => {
@@ -436,6 +555,12 @@
         setTimeout(() => { button.innerHTML = 'Copy UPI ID <span>⧉</span>'; }, 1800);
       } catch { setFormStatus($('#payment-status'), 'Could not copy automatically. Please select the UPI ID and copy it manually.', 'error'); }
     });
+    const shareUrl = () => window.location.href.split('#')[0];
+    $('[data-share-copy]')?.addEventListener('click', async event => { const button = event.currentTarget; try { await navigator.clipboard.writeText(shareUrl()); button.textContent = 'Copied ✓'; } catch { button.textContent = 'Copy unavailable'; } });
+    $('[data-share-native]')?.addEventListener('click', async event => { const button = event.currentTarget; const data = { title: document.title, text: 'Explore premium digital cards, business websites and event invitations from DIGICARD.', url: shareUrl() }; try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(shareUrl()); button.textContent = 'Copied ✓'; } } catch { /* A dismissed share sheet is not an error. */ } });
+    const shareLink = encodeURIComponent(shareUrl());
+    const whats = $('[data-share-whatsapp]'); if (whats) whats.href = `https://wa.me/?text=${encodeURIComponent('Explore DIGICARD: ' + shareUrl())}`;
+    const facebook = $('[data-share-facebook]'); if (facebook) facebook.href = `https://www.facebook.com/sharer/sharer.php?u=${shareLink}`;
     const search = $('#product-search');
     document.addEventListener('keydown', event => {
       if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) && !event.metaKey && !event.ctrlKey && !event.altKey) {
@@ -447,7 +572,7 @@
   async function init() {
     initNavigation(); initDialogs(); initReveal(); initStoreEvents();
     $('#current-year').textContent = String(new Date().getFullYear());
-    const [productsResult, pricingResult] = await Promise.allSettled([loadJSON(PRODUCTS_URL), loadJSON(PRICING_URL)]);
+    const [productsResult, pricingResult, demoResult, categoryResult] = await Promise.allSettled([loadJSON(PRODUCTS_URL), loadJSON(PRICING_URL), loadJSON(DEMOS_URL), loadJSON(new URL('data/demo-categories.json', BASE_URL).href)]);
     if (productsResult.status === 'fulfilled' && Array.isArray(productsResult.value)) {
       state.products = productsResult.value;
       renderProducts();
@@ -457,10 +582,17 @@
     }
     if (pricingResult.status === 'fulfilled' && Array.isArray(pricingResult.value)) {
       state.pricing = pricingResult.value;
-      renderPricing();
     } else {
       $('#pricing-grid').innerHTML = '<div class="empty-state">Pricing could not be loaded. Please check data/pricing.json.</div>';
     }
+    if (categoryResult.status === 'fulfilled' && Array.isArray(categoryResult.value)) state.demoCategories = categoryResult.value;
+    if (demoResult.status === 'fulfilled' && Array.isArray(demoResult.value.demos)) {
+      state.demos = demoResult.value.demos;
+      if (Array.isArray(demoResult.value.categories)) state.demoCategories = demoResult.value.categories;
+    }
+    renderDemoBrowsers();
+    renderProducts();
+    renderPricing();
   }
 
   document.addEventListener('DOMContentLoaded', init, { once: true });

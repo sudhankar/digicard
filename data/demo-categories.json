@@ -1,0 +1,146 @@
+[
+  {
+    "id": "computer-shop",
+    "name": "Computer Shop",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Computer sales, repairs and accessories",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "restaurant",
+    "name": "Restaurant & Café",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Menus, table reservations and dining experiences",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "doctor-clinic",
+    "name": "Doctor & Clinic",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Doctor profiles, specialties and appointments",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "salon",
+    "name": "Salon & Beauty Studio",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Services, stylists and appointment enquiries",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "coaching",
+    "name": "Coaching Institute",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Courses, faculty and admissions",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "real-estate",
+    "name": "Real Estate",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Property showcases and enquiry journeys",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "photographer",
+    "name": "Photographer",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Portfolio, packages and booking enquiries",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "repair-services",
+    "name": "Repair Services",
+    "group": "business",
+    "productCategory": "mini-website",
+    "productCode": "DC-WEB-001",
+    "description": "Repair services, diagnostics and service requests",
+    "hasBusinessCardOG": true
+  },
+  {
+    "id": "wedding",
+    "name": "Wedding Invitation",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-002",
+    "description": "Couple story, schedule, venue and RSVP",
+    "hasBusinessCardOG": false
+  },
+  {
+    "id": "engagement",
+    "name": "Engagement Ceremony",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-002",
+    "description": "A refined engagement announcement and invitation",
+    "hasBusinessCardOG": false
+  },
+  {
+    "id": "birthday",
+    "name": "Birthday Celebration",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-001",
+    "description": "Personalised birthday celebration invitation",
+    "hasBusinessCardOG": false
+  },
+  {
+    "id": "anniversary",
+    "name": "Anniversary Celebration",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-001",
+    "description": "A celebration of love and togetherness",
+    "hasBusinessCardOG": false
+  },
+  {
+    "id": "housewarming",
+    "name": "Housewarming",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-001",
+    "description": "Griha Pravesh invitation with venue details",
+    "hasBusinessCardOG": false
+  },
+  {
+    "id": "grand-opening",
+    "name": "Grand Opening",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-001",
+    "description": "Business launch and opening invitation",
+    "hasBusinessCardOG": false
+  },
+  {
+    "id": "corporate-event",
+    "name": "Corporate Event",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-002",
+    "description": "Conference, agenda and registration experience",
+    "hasBusinessCardOG": false
+  },
+  {
+    "id": "religious-function",
+    "name": "Religious Function",
+    "group": "event",
+    "productCategory": "event-invitation",
+    "productCode": "DC-EVT-001",
+    "description": "A traditional spiritual gathering invitation",
+    "hasBusinessCardOG": false
+  }
+]

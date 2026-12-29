@@ -30,10 +30,13 @@
     setMeta('meta[property="og:type"]', 'content', 'website');
     setMeta('meta[property="og:url"]', 'content', location.href);
     setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
-    const image = safeUrl(data.ogImage) || new URL('assets/og-image.png', BASE_URL).href;
+    let image = new URL('assets/og-card-template.png', BASE_URL).href;
+    if (compact(data.ogImage)) { try { const candidate = new URL(compact(data.ogImage), BASE_URL); if (['https:', 'http:'].includes(candidate.protocol)) image = candidate.href; } catch { /* Keep the branded template fallback. */ } }
     if (image) {
       setMeta('meta[property="og:image"]', 'content', image);
       setMeta('meta[name="twitter:image"]', 'content', image);
+      setMeta('meta[property="og:image:width"]', 'content', '1200');
+      setMeta('meta[property="og:image:height"]', 'content', '630');
     }
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
@@ -88,6 +91,13 @@
     return links.length ? `<section class="customer-section"><div class="container"><h2>Find us online</h2><div style="display:flex;flex-wrap:wrap;gap:18px">${links.join('')}</div></div></section>` : '';
   }
 
+  function customerShareBar(name, data) {
+    const title = data.eventTitle || data.businessName || name || 'Digital profile';
+    const url = encodeURIComponent(location.href.split('#')[0]);
+    const message = encodeURIComponent(`${title} — view this digital page: ${location.href.split('#')[0]}`);
+    return `<section class="customer-share-section"><div class="container customer-share"><strong>Share this ${data.eventTitle ? 'invitation' : 'profile'}</strong><button type="button" class="button button-quiet" id="share-customer-page">Share link ↗</button><a href="https://wa.me/?text=${message}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener noreferrer">Facebook</a></div></section>`;
+  }
+
   function customerHeader(name, sections) {
     return `<header class="customer-header"><div class="container customer-nav"><a class="customer-brand" href="#top"><span class="customer-brand-mark">✦</span><span>${esc(name)}</span></a><nav class="customer-nav-links" aria-label="Page navigation">${sections.map(section => `<a href="#${esc(section.id)}">${esc(section.label)}</a>`).join('')}</nav></div></header>`;
   }
@@ -117,7 +127,7 @@
       <section class="customer-hero" id="top"><div class="container"><div class="customer-avatar">${avatar}</div><div class="customer-eyebrow">${isWebsite ? 'BUSINESS WEBSITE' : 'DIGITAL BUSINESS CARD'}</div><h1>${esc(name)}</h1><p>${esc(headline)}</p><div class="customer-actions">${contactActions(data)}</div>${owner ? `<p class="customer-note" style="margin-top:15px">${esc(owner)}</p>` : ''}</div></section>
       ${isWebsite ? about : ''}
       <section class="customer-section" id="contact"><div class="container"><h2>Get in touch</h2><div class="customer-info-grid">${contactCards}</div><div class="customer-actions" style="margin-top:20px">${contactActions(data)}</div></div></section>
-      ${services}${gallery}${socials(data)}
+      ${services}${gallery}${socials(data)}${customerShareBar(name, data)}
     </main>${footer(name, data)}`;
   }
 
@@ -162,12 +172,12 @@
     const isTemplate = data.isTemplate === true;
     const eventInfo = [dateLabel, location].filter(Boolean);
     const gallery = `<section class="customer-section"><div class="container"><h2>Moments to remember</h2><div class="customer-gallery">${listItems(data.gallery, 'customer-gallery')}</div></div></section>`;
-    const rsvp = !isTemplate ? `<section class="customer-section" id="rsvp"><div class="container"><h2>RSVP</h2><p class="customer-note" style="margin-bottom:15px">Please share your response with the hosts.</p><form id="event-rsvp-form" class="form-grid" style="max-width:650px"><label class="field"><span>Your name *</span><input name="guest_name" required maxlength="100" autocomplete="name"></label><label class="field"><span>Email address *</span><input name="guest_email" type="email" required maxlength="150" autocomplete="email"></label><label class="field"><span>Number of guests</span><input name="guest_count" type="number" min="1" max="20" value="1"></label><label class="field field-wide"><span>Message to the hosts</span><textarea name="guest_message" rows="3" maxlength="1000"></textarea></label><label class="honeypot">Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label><div class="h-captcha field-wide" data-captcha="true" data-theme="dark"></div><div class="form-status field-wide" id="rsvp-status" role="status" aria-live="polite"></div><button type="submit" class="button button-primary field-wide" id="rsvp-submit">Send RSVP ↗</button></form></div></section>` : '<section class="customer-section"><div class="container"><p class="customer-note">RSVP can be enabled after the event details and enquiry service are configured.</p></div></section>';
+    const rsvp = !isTemplate ? `<section class="customer-section" id="rsvp"><div class="container"><h2>RSVP</h2><p class="customer-note" style="margin-bottom:15px">Please share your response with the hosts.</p><form id="event-rsvp-form" class="form-grid" style="max-width:650px"><label class="field"><span>Your name *</span><input name="guest_name" required maxlength="100" autocomplete="name"></label><label class="field"><span>Email address *</span><input name="guest_email" type="email" required maxlength="150" autocomplete="email"></label><label class="field"><span>Number of guests</span><input name="guest_count" type="number" min="1" max="20" value="1"></label><label class="field field-wide"><span>Message to the hosts</span><textarea name="guest_message" rows="3" maxlength="1000"></textarea></label><label class="honeypot">Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label><div class="form-status field-wide" id="rsvp-status" role="status" aria-live="polite"></div><button type="submit" class="button button-primary field-wide" id="rsvp-submit">Send RSVP ↗</button></form></div></section>` : '<section class="customer-section"><div class="container"><p class="customer-note">RSVP can be enabled after the event details and enquiry service are configured.</p></div></section>';
     return `${isTemplate ? templateNotice() : ''}${customerHeader(title, [{ id: 'details', label: 'Details' }, { id: 'schedule', label: 'Schedule' }, ...(!isTemplate ? [{ id: 'rsvp', label: 'RSVP' }] : [])])}<main id="customer-main">
-      <section class="customer-hero" id="top"><div class="container"><div class="customer-avatar">✿</div><div class="customer-eyebrow">YOU ARE CORDIALLY INVITED</div><h1>${esc(title)}</h1><p>${esc(data.headline || 'A special day, shared with special people.')}</p>${host ? `<p style="margin-top:14px;color:#e6bdcf">${esc(host)}</p>` : ''}<div class="customer-actions">${map ? `<a class="button button-primary" href="${esc(map)}" target="_blank" rel="noopener noreferrer">View venue ↗</a>` : ''}${!isTemplate ? '<a class="button button-quiet" href="#rsvp">RSVP ↗</a>' : ''}${eventCalendar(data)}${!isTemplate ? '<button class="button button-quiet" type="button" id="share-invitation">Share invitation ↗</button>' : ''}</div>${eventCountdown(data.eventDateTime)}</div></section>
+      <section class="customer-hero" id="top"><div class="container"><div class="customer-avatar">✿</div><div class="customer-eyebrow">YOU ARE CORDIALLY INVITED</div><h1>${esc(title)}</h1><p>${esc(data.headline || 'A special day, shared with special people.')}</p>${host ? `<p style="margin-top:14px;color:#e6bdcf">${esc(host)}</p>` : ''}<div class="customer-actions">${map ? `<a class="button button-primary" href="${esc(map)}" target="_blank" rel="noopener noreferrer">View venue ↗</a>` : ''}${!isTemplate ? '<a class="button button-quiet" href="#rsvp">RSVP ↗</a>' : ''}${eventCalendar(data)}</div>${eventCountdown(data.eventDateTime)}</div></section>
       <section class="customer-section" id="details"><div class="container"><h2>Event details</h2><div class="customer-info-grid">${eventInfo.length ? eventInfo.map((value, i) => `<div class="customer-info-card"><span>${i === 0 ? 'Date & time' : 'Venue'}</span><strong>${esc(value)}</strong></div>`).join('') : '<p class="customer-note">Add the confirmed date, time and venue in config.json. No event details are assumed by this template.</p>'}</div><p style="max-width:740px;margin-top:20px;color:#bba7b4;font-size:12px;line-height:1.9">${esc(data.description || 'Add the invitation message supplied by the hosts.')}</p></div></section>
       <section class="customer-section" id="schedule"><div class="container"><h2>Celebration schedule</h2><div class="customer-info-grid">${scheduleItems(data.schedule)}</div></div></section>
-      ${gallery}${rsvp}${socials(data)}
+      ${gallery}${rsvp}${socials(data)}${customerShareBar(title, data)}
     </main>${footer(title, data)}`;
   }
 
@@ -203,10 +213,10 @@
   }
 
   function initShare(data) {
-    const button = document.getElementById('share-invitation');
+    const button = document.getElementById('share-customer-page') || document.getElementById('share-invitation');
     if (!button) return;
     button.addEventListener('click', async () => {
-      const shareData = { title: data.eventTitle || data.businessName || 'Invitation', text: data.description || '', url: location.href };
+      const shareData = { title: data.eventTitle || data.businessName || 'DIGICARD', text: data.description || data.headline || 'View this digital business card.', url: location.href };
       try {
         if (navigator.share) await navigator.share(shareData);
         else { await navigator.clipboard.writeText(location.href); button.textContent = 'Link copied ✓'; }
@@ -223,7 +233,6 @@
       if (busy || !form.reportValidity()) return;
       const values = Object.fromEntries(new FormData(form).entries());
       if (String(values.botcheck || '').trim()) return;
-      if (CONFIG.HCAPTCHA_REQUIRED !== false && !String(values['h-captcha-response'] || '').trim()) { setStatus(document.getElementById('rsvp-status'), 'Please complete the anti-spam CAPTCHA before sending your RSVP.', 'error'); return; }
       const accessKey = String(CONFIG.WEB3FORMS_ACCESS_KEY || '').trim();
       const status = document.getElementById('rsvp-status');
       const submit = document.getElementById('rsvp-submit');
@@ -258,7 +267,6 @@
       const html = templateType === 'event-invitation' ? renderEvent(data) : renderBusiness(data, templateType === 'professional-website');
       root.innerHTML = html;
       initCountdown(data); initCalendar(); initShare(data); initRSVP(data);
-      if (document.querySelector('.h-captcha') && !document.querySelector('script[data-digicard-captcha]')) { const captchaScript = document.createElement('script'); captchaScript.src = 'https://web3forms.com/client/script.js'; captchaScript.async = true; captchaScript.defer = true; captchaScript.dataset.digicardCaptcha = 'true'; document.body.append(captchaScript); }
       if (data.isTemplate) document.body.classList.add('template-preview');
     } catch (error) {
       root.innerHTML = `<main class="container customer-hero"><h1>Page setup needed</h1><p>${esc(error.message || 'The page configuration could not be loaded.')}</p><p class="customer-note">Check this route's config.json path and reload.</p></main>`;

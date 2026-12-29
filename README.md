@@ -1,6 +1,17 @@
 # DIGICARD — Your Identity. One Smart Link.
 
-A static-first premium digital products marketplace built with HTML5, CSS3, vanilla JavaScript ES6+ and JSON. No framework, build step, package manager or server-side application is required.
+A static-first premium digital products marketplace built with HTML5, CSS3, vanilla JavaScript ES6+ and JSON. No frontend framework or server-side application is required. A tiny Node.js catalogue script is included only to discover demo folders and regenerate the static JSON index before upload.
+
+## 0. Preview on your computer (important)
+
+The storefront needs JSON data for its demo catalogue and pricing. Older versions used `fetch()` for these JSON files, and browsers block that request when you double-click an `index.html` file (`file://`). This version embeds a local preview snapshot into the home page so the main page can also populate when opened directly. For a full same-origin test (including all nested demo assets and links), double-click `START-LOCAL-PREVIEW.bat`; it starts a small local server and opens `http://localhost:8000/`. Node.js or Python 3 must be installed for the local server.
+
+When adding or editing demo folders, run `node tools/build-site.js` before a direct offline preview. It regenerates the demo catalogue, customer metadata and embedded local preview snapshot, then creates `dist/`. Hosted GitHub Pages builds run these steps automatically with the included GitHub Actions workflow.
+
+## 0A. Main navigation behavior
+
+The Business Cards, Mini Websites and Event Websites navigation items each select their matching product category (`business-card`, `mini-website`, `event-invitation`) and then scroll to the store. The destination section is the same marketplace, but the displayed products are filtered differently for each menu item. The Live Samples menu separately opens the demo gallery.
+
 
 > **Launch status:** This is a configurable starter project. It intentionally contains no real business contact address, Web3Forms key, UPI ID, payment QR, customer data or live demo URLs. Set those up before inviting orders. Listings without a working demo URL are labelled **Concept Preview**.
 
@@ -16,16 +27,20 @@ DIGICARD/
 ├── _headers                    # Cloudflare Pages security headers
 ├── .nojekyll                   # GitHub Pages helper
 ├── assets/
-│   ├── brand-mark.svg
-│   ├── hero-devices.svg
-│   ├── og-image.png
-│   └── previews/                # Concept preview artwork
+│   ├── brand-mark.svg           # Gold-on-black DIGICARD identity
+│   ├── hero-devices.svg         # Gold-accent hero device mockups
+│   ├── og-image.png             # 1200×630 marketplace share card
+│   ├── og-card-template.png     # Reusable client visiting-card OG fallback
+│   ├── og-cards/                # Category-specific business/event share cards
+│   └── previews/                # Product preview artwork
 ├── css/styles.css
 ├── js/
 │   ├── config.js               # Owner configuration (edit this first)
 │   ├── app.js                  # Store, filters, forms, payment UI
 │   └── customer-page.js        # Reusable customer/event page renderer
 ├── data/
+│   ├── demo-categories.json    # Industry and event categories
+│   ├── demos.json              # Generated directory of all demo folders
 │   ├── products.json           # Product catalogue
 │   └── pricing.json            # Pricing catalogue
 ├── templates/
@@ -35,7 +50,13 @@ DIGICARD/
 ├── b/_template/                # Copy this folder for each business card
 ├── web/_template/              # Copy this folder for each professional website
 ├── e/_template/                # Copy this folder for each event website
-├── demos/README.md
+├── demos/                      # Category folders; each sample has demo.json
+├── tools/
+│   ├── build-demo-catalog.js  # Scans demo folders and regenerates data/demos.json
+│   ├── build-customer-meta.js # Generates crawler-readable client OG tags
+│   └── build-site.js          # Creates the ready-to-deploy dist/ directory
+├── .github/workflows/
+│   └── deploy-pages.yml      # Automatic build + deploy after each main push
 └── payments/README.md
 ```
 
@@ -100,15 +121,14 @@ Each package supports a setup price, validity, renewal terms, features, availabi
 2. In the Web3Forms dashboard, set the actual destination email for this form.
 3. Copy the access key into `WEB3FORMS_ACCESS_KEY` in `js/config.js`.
 4. Keep the subject format configured in the code: `DIGICARD NEW ENQUIRY | PRODUCT CODE | CUSTOMER NAME`.
-5. Enable hCaptcha for the matching form in the Web3Forms dashboard. The project includes the provider's hCaptcha widget/script, client-side token checks and a honeypot field. Test a valid submission and a rejected/invalid submission before launch.
+5. CAPTCHA widgets are intentionally omitted in this build, as requested. Honeypot fields and duplicate-submit guards remain; also use Web3Forms dashboard spam controls/rate limits where available.
 6. The same email provider is used for payment-reference submissions and event RSVP forms. Configure those forms in Web3Forms as required by the provider dashboard.
 
 Official setup references:
 - [Web3Forms installation](https://docs.web3forms.com/getting-started/installation)
 - [Web3Forms AJAX example](https://docs.web3forms.com/getting-started/examples/ajax-contact-form-using-javascript)
-- [Web3Forms hCaptcha guide](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha)
 
-The frontend checks the provider's success response before displaying success. If the access key is blank, the form reports that setup is incomplete; it does not pretend to send an email. A failed submission can be retried. Do not remove the duplicate-submit guard or CAPTCHA checks without replacing them with equivalent protections.
+The frontend checks the provider's success response before displaying success. If the access key is blank, the form reports that setup is incomplete; it does not pretend to send an email. A failed submission can be retried. Do not remove the duplicate-submit guard or honeypot without replacing them with equivalent protections.
 
 ## 5. Switch Email to WhatsApp or Both
 
@@ -148,8 +168,8 @@ Example customer config fields include `slug`, `businessName`, `ownerName`, `pho
 
 1. Copy `e/_template/` to `e/your-event-slug/`.
 2. Edit `config.json` with host names, event title, date/time, venue/address, map URL, schedule, gallery and SEO fields supplied by the hosts.
-3. Update the `data-config` path in `index.html` to `/e/your-event-slug/config.json`.
-4. For the real event, omit or set `isTemplate` to `false` so the RSVP form is rendered. Configure Web3Forms and hCaptcha before accepting RSVPs.
+3. Keep the `data-config` path relative to the customer folder as `./config.json`.
+4. For the real event, omit or set `isTemplate` to `false` so the RSVP form is rendered. Configure Web3Forms and the real owner contact details before accepting RSVPs.
 5. Test the countdown, map link, share action, calendar `.ics` download and RSVP email.
 
 The event template supports countdowns, event schedule, Google Maps search links (or a supplied map URL), image gallery, RSVP and calendar reminders. No event date, location, names or schedule are invented in the starter config.
@@ -164,7 +184,7 @@ Create and test the actual demo first. Add its public HTTPS URL to the correct p
 
 1. Push this folder to a Git repository.
 2. In Cloudflare, create a Pages project and connect the repository.
-3. Use no framework preset, no build command and `/` as the output directory (the project is already static).
+3. Use no framework preset, set the build command to `node tools/build-site.js`, and set the build output directory to `dist`. This build scans newly added demo folders, regenerates the JSON catalogue and client OG tags, then creates the deployable static site.
 4. Deploy the site and test the `pages.dev` address.
 5. Add a custom domain only after purchasing/configuring it separately.
 
@@ -172,15 +192,15 @@ Cloudflare Pages limits and plan terms can change. Check the current Cloudflare 
 
 ### GitHub Pages
 
-The project uses root-relative paths (`/css`, `/js`, `/data`, etc.). It works most simply from a repository published at the domain root or with a custom domain. For a project-site URL such as `username.github.io/repository/`, change root-relative paths to the repository base path or use a compatible custom domain. Enable Pages for the chosen branch/folder and test every nested route.
+The project resolves its base URL from `js/config.js` and supports repository project paths such as `https://USERNAME.github.io/REPOSITORY/`. For automatic discovery of added demo folders and generation of static client OG tags, enable **Settings → Pages → Build and deployment → Source → GitHub Actions**. The included `.github/workflows/deploy-pages.yml` builds `dist/` and deploys it on every push to `main`. If you prefer **Deploy from a branch**, manually run `node tools/build-demo-catalog.js` and `node tools/build-customer-meta.js` before committing generated changes, then deploy the repository root.
 
 ## 11. SEO and launch checklist
 
-- Replace `https://example.com` in `index.html`, `js/config.js`, `sitemap.xml` and `robots.txt`.
+- Update canonical URLs in `index.html`, `js/config.js`, `sitemap.xml` and `robots.txt` when changing from the supplied `sudhankar.github.io/digicard` deployment address.
 - Replace page titles/descriptions, canonical URL and Open Graph URLs/images for your deployed domain.
 - For each customer page, use unique `metaTitle`, `metaDescription` and `ogImage` values.
 - Complete `privacy.html` with the real business identity, contact, retention, and applicable privacy terms. The starter text is not legal advice.
-- Test keyboard navigation, mobile layouts, product filters/search/sorting, product details, forms, CAPTCHA, error states, payment-reference submission, copy UPI, all routes, favicon and social cards.
+- Test keyboard navigation, mobile layouts, product filters/search/sorting, product details, forms, honeypot behaviour, error states, payment-reference submission, copy UPI, all routes, favicon and social cards.
 - Confirm all external demo, map, QR and social URLs work.
 - Confirm no access keys, contact details, QR codes or customer details remain placeholders.
 - Confirm all payment information is real, and payment remains Pending Verification until checked independently.
@@ -199,17 +219,60 @@ For a different GitHub username/repository or a custom domain, update `SITE_URL`
 
 ## Demo gallery and form updates
 - Individual category sample websites are available in `demos/` (computer shop, restaurant, clinic, salon, coaching, real estate, photography, repair, wedding, engagement, birthday, anniversary, housewarming, grand opening, corporate and religious function).
-- Add another demo by duplicating a folder in `demos/`, editing its `index.html`, then adding a card in the Demo Gallery section of the root `index.html`.
-- CAPTCHA widgets have been removed from both forms. The honeypot field remains; configure provider-side spam controls/rate limits where available.
-- Product code, package and displayed price are selectable dropdowns in the enquiry form.
-- The storefront uses a white, blush-pink and berry-rose visual theme.
+- Add another demo by creating a category subfolder with `index.html` and `demo.json`, then run `node tools/build-demo-catalog.js`. Do not hard-code demo cards into `index.html`.
+- CAPTCHA widgets have been removed from enquiry and customer RSVP forms. Honeypot fields remain; configure provider-side spam controls/rate limits where available.
+- Product code, package, displayed price, demo category and demo design are selectable in the enquiry form.
+- The storefront now uses a high-contrast black-and-gold luxury theme with raised 3D-style gold buttons and white typography.
 
 
 ## Final visual and mobile polish
 
-The storefront now uses a blush background for the product finder and footer, clearer charcoal body text, higher-contrast labels and descriptions, and a single featured Business Plus plan. The hero, pricing and showcase CTAs use the updated conversion copy. On screens under 768px, hero buttons stack at full width, the heading is 32px, sections use 20px side gutters, and the product search controls stack without overflowing.
+The storefront now uses a high-contrast black-and-gold theme, a gold DIGICARD logo, white typography, raised 3D-style buttons, category-specific OG social cards, and a single featured Business Plus plan. The hero, pricing and showcase CTAs use the updated conversion copy. On screens under 768px, hero buttons stack at full width, the heading is 32px, sections use 20px side gutters, and the product search controls stack without overflowing.
 
 
-## Sixteen distinct category demos
+## Starter demo collection
 
-The `demos/` directory contains 16 independently browsable, category-specific sample websites. Their page structures and visual treatments vary by industry (for example, a computer catalogue, restaurant menu, clinic appointment page, coaching programme, real-estate listings, photography portfolio and multiple event invitation styles). They are illustrative demos only. Names, dates, prices, property listings, services and event details are placeholders and must be replaced with owner-approved content before publishing. Demo forms are preview-only and do not transmit data. See `demos/README.md` for adding more categories.
+The `demos/` directory currently contains 17 independently browsable sample websites across 16 categories (Computer Shop currently has two different designs). Their page structures and visual treatments vary by industry (for example, a computer catalogue, restaurant menu, clinic appointment page, coaching programme, real-estate listings, photography portfolio and multiple event invitation styles). They are illustrative demos only. Names, dates, prices, property listings, services and event details are placeholders and must be replaced with owner-approved content before publishing. Demo forms are preview-only and do not transmit data. See `demos/README.md` for adding more categories.
+
+
+## 10. Add unlimited demos by category
+
+The demo gallery and the “Find your perfect fit” preview browser are loaded from `data/demos.json`. The categories are defined once in `data/demo-categories.json`. Each demo is discovered from its own `demo.json` file. This design works on both GitHub Pages and Cloudflare Pages without directory-listing APIs.
+
+### Add a second computer-shop design
+
+1. Create a uniquely named folder under the category, for example `demos/computer-shop/modern/`.
+2. Add the independent website as `demos/computer-shop/modern/index.html`. Use `../../assets/sample.css` and `../../assets/sample.js` when linking shared files from this nested folder.
+3. Add `demos/computer-shop/modern/demo.json`:
+
+```json
+{
+  "id": "computer-shop-modern-02",
+  "name": "Nexbyte — Modern Storefront",
+  "category": "computer-shop",
+  "description": "A second, distinct computer-shop website concept.",
+  "productCategory": "mini-website",
+  "productCode": "DC-WEB-001",
+  "previewImage": "assets/previews/mini-website.svg",
+  "hasBusinessCardOG": true,
+  "ogImage": "assets/og-cards/computer-shop.png"
+}
+```
+
+4. Commit/push the new folder. With the included GitHub Actions workflow enabled, it runs `node tools/build-site.js`, scans all `demos/**/demo.json` files, validates category and demo IDs, confirms each `index.html` exists, and regenerates `data/demos.json` automatically.
+5. After deployment, the new sample appears under Computer Shop in both category browsers, with matching demo pricing and request-form selection. If you use branch-based Pages deployment instead of GitHub Actions, run `node tools/build-demo-catalog.js` locally and commit the updated `data/demos.json` as well.
+
+To add a completely new category, first add its metadata to `data/demo-categories.json`, then add one or more matching demo folders and run the catalogue builder. Keep the `productCategory` and `productCode` aligned with `data/products.json` and `data/pricing.json`. GitHub Pages cannot enumerate arbitrary folders in a browser at runtime; the generated JSON catalogue is the static-host-compatible index, so rerunning this script after adding folders is required.
+
+### Visiting-card Open Graph image for business websites
+
+Every business sample has Open Graph and Twitter `summary_large_image` metadata pointing to a 1200×630 share image in `assets/og-cards/`. For an actual client business-card or business website, set that customer's `ogImage` in the route's `config.json` to an absolute HTTPS image URL or a project-root-relative image path (for example `assets/clients/sgk-computers-card.png`). Run `node tools/build-customer-meta.js` after adding/updating client routes. It writes static OG tags into each client `index.html`, because many social crawlers read the initial HTML and do not reliably execute JavaScript. Use a real visiting-card graphic with permission from the customer. The reusable customer renderer falls back to `assets/og-card-template.png` if no customer image has been configured.
+
+The main DIGICARD brand share image is `assets/og-image.png`, which includes a digital visiting-card preview. Change the canonical site URL and social metadata in `index.html` and `js/config.js` when deploying to a different domain. Share controls include native share, WhatsApp, Facebook and copy-link actions on the marketplace, all demo pages and customer pages.
+
+
+## 11. Automatic publishing when you add demos
+
+The project includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`. To enable it once, open **Repository → Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. After that, every push/commit to `main` runs the demo-folder scanner, generates the catalogue and client OG tags, builds `dist/`, and publishes the site. You can then add a folder such as `demos/computer-shop/modern/` with its `index.html` and `demo.json`, commit it, and it appears in the category selectors after deployment without manually editing the main page.
+
+For local testing, run `node tools/build-site.js`; the ready-to-deploy site is written to `dist/`. For Cloudflare Pages use build command `node tools/build-site.js` and build output directory `dist`. If you continue using GitHub Pages “Deploy from a branch” instead of the workflow, run `node tools/build-demo-catalog.js` (and `node tools/build-customer-meta.js` for client pages) locally before uploading/committing the changed folders and generated JSON.
