@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -30,6 +30,18 @@ jobs:
 
       - name: Scan demo folders, generate catalogue and OG metadata, and build site
         run: node tools/build-site.js
+
+      - name: Save newly assigned design codes to demo folders
+        run: |
+          if ! git diff --quiet -- demos; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add demos
+            git commit -m "chore: save generated demo reference codes [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No new demo codes or generated demo metadata to save."
+          fi
 
       - name: Verify generated catalogue and Pages output
         run: |
