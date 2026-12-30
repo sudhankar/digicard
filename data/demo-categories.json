@@ -6,7 +6,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Computer sales, repairs and accessories",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "CMP"
   },
   {
     "id": "restaurant",
@@ -15,7 +16,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Menus, table reservations and dining experiences",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "RES"
   },
   {
     "id": "doctor-clinic",
@@ -24,7 +26,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Doctor profiles, specialties and appointments",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "DOC"
   },
   {
     "id": "salon",
@@ -33,7 +36,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Services, stylists and appointment enquiries",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "SAL"
   },
   {
     "id": "coaching",
@@ -42,7 +46,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Courses, faculty and admissions",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "EDU"
   },
   {
     "id": "real-estate",
@@ -51,7 +56,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Property showcases and enquiry journeys",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "REA"
   },
   {
     "id": "photographer",
@@ -60,7 +66,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Portfolio, packages and booking enquiries",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "PHO"
   },
   {
     "id": "repair-services",
@@ -69,7 +76,8 @@
     "productCategory": "mini-website",
     "productCode": "DC-WEB-001",
     "description": "Repair services, diagnostics and service requests",
-    "hasBusinessCardOG": true
+    "hasBusinessCardOG": true,
+    "codePrefix": "REP"
   },
   {
     "id": "wedding",
@@ -78,7 +86,8 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-002",
     "description": "Couple story, schedule, venue and RSVP",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "WED"
   },
   {
     "id": "engagement",
@@ -87,7 +96,8 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-002",
     "description": "A refined engagement announcement and invitation",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "ENG"
   },
   {
     "id": "birthday",
@@ -96,7 +106,8 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-001",
     "description": "Personalised birthday celebration invitation",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "BIR"
   },
   {
     "id": "anniversary",
@@ -105,7 +116,8 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-001",
     "description": "A celebration of love and togetherness",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "ANN"
   },
   {
     "id": "housewarming",
@@ -114,7 +126,8 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-001",
     "description": "Griha Pravesh invitation with venue details",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "HOU"
   },
   {
     "id": "grand-opening",
@@ -123,7 +136,8 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-001",
     "description": "Business launch and opening invitation",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "GRO"
   },
   {
     "id": "corporate-event",
@@ -132,7 +146,8 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-002",
     "description": "Conference, agenda and registration experience",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "COR"
   },
   {
     "id": "religious-function",
@@ -141,6 +156,7 @@
     "productCategory": "event-invitation",
     "productCode": "DC-EVT-001",
     "description": "A traditional spiritual gathering invitation",
-    "hasBusinessCardOG": false
+    "hasBusinessCardOG": false,
+    "codePrefix": "REL"
   }
 ]

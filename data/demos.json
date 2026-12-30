@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:56:17.139Z",
+  "generatedAt": "2026-12-30T07:08:01.100Z",
   "categories": [
     {
       "id": "computer-shop",
@@ -8,7 +8,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Computer sales, repairs and accessories",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "CMP"
     },
     {
       "id": "restaurant",
@@ -17,7 +18,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Menus, table reservations and dining experiences",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "RES"
     },
     {
       "id": "doctor-clinic",
@@ -26,7 +28,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Doctor profiles, specialties and appointments",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "DOC"
     },
     {
       "id": "salon",
@@ -35,7 +38,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Services, stylists and appointment enquiries",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "SAL"
     },
     {
       "id": "coaching",
@@ -44,7 +48,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Courses, faculty and admissions",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "EDU"
     },
     {
       "id": "real-estate",
@@ -53,7 +58,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Property showcases and enquiry journeys",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "REA"
     },
     {
       "id": "photographer",
@@ -62,7 +68,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Portfolio, packages and booking enquiries",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "PHO"
     },
     {
       "id": "repair-services",
@@ -71,7 +78,8 @@
       "productCategory": "mini-website",
       "productCode": "DC-WEB-001",
       "description": "Repair services, diagnostics and service requests",
-      "hasBusinessCardOG": true
+      "hasBusinessCardOG": true,
+      "codePrefix": "REP"
     },
     {
       "id": "wedding",
@@ -80,7 +88,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-002",
       "description": "Couple story, schedule, venue and RSVP",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "WED"
     },
     {
       "id": "engagement",
@@ -89,7 +98,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-002",
       "description": "A refined engagement announcement and invitation",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "ENG"
     },
     {
       "id": "birthday",
@@ -98,7 +108,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-001",
       "description": "Personalised birthday celebration invitation",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "BIR"
     },
     {
       "id": "anniversary",
@@ -107,7 +118,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-001",
       "description": "A celebration of love and togetherness",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "ANN"
     },
     {
       "id": "housewarming",
@@ -116,7 +128,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-001",
       "description": "Griha Pravesh invitation with venue details",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "HOU"
     },
     {
       "id": "grand-opening",
@@ -125,7 +138,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-001",
       "description": "Business launch and opening invitation",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "GRO"
     },
     {
       "id": "corporate-event",
@@ -134,7 +148,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-002",
       "description": "Conference, agenda and registration experience",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "COR"
     },
     {
       "id": "religious-function",
@@ -143,7 +158,8 @@
       "productCategory": "event-invitation",
       "productCode": "DC-EVT-001",
       "description": "A traditional spiritual gathering invitation",
-      "hasBusinessCardOG": false
+      "hasBusinessCardOG": false,
+      "codePrefix": "REL"
     }
   ],
   "demos": [
@@ -155,11 +171,13 @@
       "productCode": "DC-EVT-001",
       "description": "A cheerful birthday celebration invitation.",
       "hasBusinessCardOG": false,
+      "codePrefix": "BIR",
       "category": "birthday",
       "url": "demos/birthday/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-BIR-001"
     },
     {
       "id": "housewarming-01",
@@ -169,11 +187,13 @@
       "productCode": "DC-EVT-001",
       "description": "A Griha Pravesh invitation website with venue details.",
       "hasBusinessCardOG": false,
+      "codePrefix": "HOU",
       "category": "housewarming",
       "url": "demos/housewarming/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-HOU-001"
     },
     {
       "id": "wedding-01",
@@ -183,11 +203,13 @@
       "productCode": "DC-EVT-002",
       "description": "An elegant wedding invitation website with schedule, venue and RSVP.",
       "hasBusinessCardOG": false,
+      "codePrefix": "WED",
       "category": "wedding",
       "url": "demos/wedding/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-WED-001"
     },
     {
       "id": "doctor-clinic-01",
@@ -197,11 +219,13 @@
       "productCode": "DC-WEB-001",
       "description": "A clinic website with doctor profile, specialties and appointment enquiry.",
       "hasBusinessCardOG": true,
+      "codePrefix": "DOC",
       "category": "doctor-clinic",
       "url": "demos/doctor-clinic/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/doctor-clinic-share-v2.jpg"
+      "ogImage": "assets/og-cards/doctor-clinic-share-v2.jpg",
+      "demoCode": "DC-DOC-001"
     },
     {
       "id": "real-estate-01",
@@ -211,11 +235,13 @@
       "productCode": "DC-WEB-001",
       "description": "A real estate website with featured properties and enquiry journeys.",
       "hasBusinessCardOG": true,
+      "codePrefix": "REA",
       "category": "real-estate",
       "url": "demos/real-estate/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/real-estate-share-v2.jpg"
+      "ogImage": "assets/og-cards/real-estate-share-v2.jpg",
+      "demoCode": "DC-REA-001"
     },
     {
       "id": "grand-opening-01",
@@ -225,11 +251,13 @@
       "productCode": "DC-EVT-001",
       "description": "A grand opening event invitation website.",
       "hasBusinessCardOG": false,
+      "codePrefix": "GRO",
       "category": "grand-opening",
       "url": "demos/grand-opening/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-GRO-001"
     },
     {
       "id": "repair-services-01",
@@ -239,11 +267,13 @@
       "productCode": "DC-WEB-001",
       "description": "An appliance and electronics repair service website.",
       "hasBusinessCardOG": true,
+      "codePrefix": "REP",
       "category": "repair-services",
       "url": "demos/repair-services/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/repair-services-share-v2.jpg"
+      "ogImage": "assets/og-cards/repair-services-share-v2.jpg",
+      "demoCode": "DC-REP-001"
     },
     {
       "id": "photographer-01",
@@ -253,11 +283,13 @@
       "productCode": "DC-WEB-001",
       "description": "A photography portfolio with gallery, packages and contact.",
       "hasBusinessCardOG": true,
+      "codePrefix": "PHO",
       "category": "photographer",
       "url": "demos/photographer/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/photographer-share-v2.jpg"
+      "ogImage": "assets/og-cards/photographer-share-v2.jpg",
+      "demoCode": "DC-PHO-001"
     },
     {
       "id": "corporate-event-01",
@@ -267,11 +299,13 @@
       "productCode": "DC-EVT-002",
       "description": "A corporate conference website with agenda and registration.",
       "hasBusinessCardOG": false,
+      "codePrefix": "COR",
       "category": "corporate-event",
       "url": "demos/corporate-event/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-COR-001"
     },
     {
       "id": "salon-01",
@@ -281,11 +315,13 @@
       "productCode": "DC-WEB-001",
       "description": "A salon website with services, stylist profiles and booking enquiry.",
       "hasBusinessCardOG": true,
+      "codePrefix": "SAL",
       "category": "salon",
       "url": "demos/salon/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/salon-share-v2.jpg"
+      "ogImage": "assets/og-cards/salon-share-v2.jpg",
+      "demoCode": "DC-SAL-001"
     },
     {
       "id": "computer-shop-01",
@@ -295,11 +331,13 @@
       "productCode": "DC-WEB-001",
       "description": "Computer and laptop sales, custom builds and repair support.",
       "hasBusinessCardOG": true,
+      "codePrefix": "CMP",
       "category": "computer-shop",
       "url": "demos/computer-shop/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/computer-shop-share-v2.jpg"
+      "ogImage": "assets/og-cards/computer-shop-share-v2.jpg",
+      "demoCode": "DC-CMP-001"
     },
     {
       "id": "computer-shop-workstation-02",
@@ -309,10 +347,12 @@
       "productCode": "DC-WEB-001",
       "description": "A second, distinct computer-store website focused on custom workstations, creator PCs and performance builds.",
       "hasBusinessCardOG": true,
+      "codePrefix": "CMP",
       "category": "computer-shop",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
       "ogImage": "assets/og-cards/computer-shop-share-v2.jpg",
+      "demoCode": "DC-CMP-002",
       "url": "demos/computer-shop/workstation/index.html"
     },
     {
@@ -323,11 +363,13 @@
       "productCode": "DC-EVT-001",
       "description": "A traditional religious function invitation website.",
       "hasBusinessCardOG": false,
+      "codePrefix": "REL",
       "category": "religious-function",
       "url": "demos/religious-function/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-REL-001"
     },
     {
       "id": "coaching-01",
@@ -337,11 +379,13 @@
       "productCode": "DC-WEB-001",
       "description": "A coaching institute website with courses, faculty, results and admissions.",
       "hasBusinessCardOG": true,
+      "codePrefix": "EDU",
       "category": "coaching",
       "url": "demos/coaching/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/coaching-share-v2.jpg"
+      "ogImage": "assets/og-cards/coaching-share-v2.jpg",
+      "demoCode": "DC-EDU-001"
     },
     {
       "id": "restaurant-01",
@@ -351,11 +395,13 @@
       "productCode": "DC-WEB-001",
       "description": "A restaurant website with menu, reservations and location showcase.",
       "hasBusinessCardOG": true,
+      "codePrefix": "RES",
       "category": "restaurant",
       "url": "demos/restaurant/index.html",
       "previewImage": "assets/previews/mini-website.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/restaurant-share-v2.jpg"
+      "ogImage": "assets/og-cards/restaurant-share-v2.jpg",
+      "demoCode": "DC-RES-001"
     },
     {
       "id": "engagement-01",
@@ -365,11 +411,13 @@
       "productCode": "DC-EVT-002",
       "description": "A refined engagement ceremony invitation page.",
       "hasBusinessCardOG": false,
+      "codePrefix": "ENG",
       "category": "engagement",
       "url": "demos/engagement/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-ENG-001"
     },
     {
       "id": "anniversary-01",
@@ -379,11 +427,13 @@
       "productCode": "DC-EVT-001",
       "description": "An anniversary celebration invitation website.",
       "hasBusinessCardOG": false,
+      "codePrefix": "ANN",
       "category": "anniversary",
       "url": "demos/anniversary/index.html",
       "previewImage": "assets/previews/event-signature.svg",
       "status": "live-demo",
-      "ogImage": "assets/og-cards/events-share-v2.jpg"
+      "ogImage": "assets/og-cards/events-share-v2.jpg",
+      "demoCode": "DC-ANN-001"
     }
   ]
 }

@@ -12,8 +12,8 @@
       "Social and website links",
       "Shareable page URL"
     ],
-    "renewalPrice": null,
-    "renewalTerms": "Renewal price to be confirmed in writing.",
+    "renewalPrice": 999,
+    "renewalTerms": "Renewal charge is the same as this package price. Pay before the validity period ends to continue the service.",
     "availability": "available",
     "productCode": "DC-BIZ-001",
     "paymentUrl": ""
@@ -31,8 +31,8 @@
       "Gallery section",
       "Custom branded styling"
     ],
-    "renewalPrice": null,
-    "renewalTerms": "Renewal price to be confirmed in writing.",
+    "renewalPrice": 1499,
+    "renewalTerms": "Renewal charge is the same as this package price. Pay before the validity period ends to continue the service.",
     "availability": "available",
     "productCode": "DC-BIZ-002",
     "paymentUrl": ""
@@ -50,8 +50,8 @@
       "Gallery area",
       "Contact and map links"
     ],
-    "renewalPrice": null,
-    "renewalTerms": "Renewal price to be confirmed in writing.",
+    "renewalPrice": 2499,
+    "renewalTerms": "Renewal charge is the same as this package price. Pay before the validity period ends to continue the service.",
     "availability": "available",
     "productCode": "DC-WEB-001",
     "paymentUrl": ""
@@ -69,8 +69,8 @@
       "Map and share links",
       "Elegant invitation layout"
     ],
-    "renewalPrice": null,
-    "renewalTerms": "Any extension quoted before expiry.",
+    "renewalPrice": 499,
+    "renewalTerms": "Renewal charge is the same as this package price. Pay before the validity period ends to continue the service.",
     "availability": "available",
     "productCode": "DC-EVT-001",
     "paymentUrl": ""
@@ -88,8 +88,8 @@
       "Venue map and share",
       "Gallery and RSVP section"
     ],
-    "renewalPrice": null,
-    "renewalTerms": "Any extension quoted before expiry.",
+    "renewalPrice": 999,
+    "renewalTerms": "Renewal charge is the same as this package price. Pay before the validity period ends to continue the service.",
     "availability": "available",
     "productCode": "DC-EVT-002",
     "paymentUrl": ""
