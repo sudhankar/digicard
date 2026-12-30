@@ -1092,3 +1092,34 @@ body input::placeholder, body textarea::placeholder { color: #ded8cb; opacity: 1
   .hero::before { background-size:180% auto; background-position:46% top; opacity:.27; }
 }
 @media(prefers-reduced-motion:reduce){.hero::before,.categories-section::before,.demo-gallery-section::before,.pricing-section::before,.faq-section::before{opacity:.12}}
+
+
+/* DIGICARD catalogue improvements: functional design search, category directory and visible references. */
+.demo-category-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.demo-category-tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:132px;padding:17px;text-align:left;border:1px solid rgba(218,177,91,.42);border-radius:15px;background:linear-gradient(150deg,#17140e,#0d0c09);color:#fff;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.demo-category-tile:hover{transform:translateY(-3px);border-color:#f2d68e;box-shadow:0 12px 28px #0008,0 0 18px #d5aa4d20}
+.demo-category-tile>span{font-size:9px;font-weight:800;letter-spacing:.13em;color:#e7c875}
+.demo-category-tile>strong{font:800 15px/1.25 var(--display);color:#fff}
+.demo-category-tile>small{font-size:11px;color:#f1eee7}
+.demo-category-tile>b{margin-top:auto;font-size:10px;color:#f1d58c}
+.demo-filter-help{margin:8px 0 0;color:#f1eee7;font-size:12px;line-height:1.6}
+.demo-filter-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(145px,190px) minmax(145px,190px);gap:10px;margin:16px 0 12px}
+.demo-filter-toolbar .search-box,.demo-filter-toolbar .select-wrap{width:100%;min-width:0}
+.demo-filter-toolbar .search-box{min-height:44px;border:1px solid #92702f;border-radius:12px;background:#11100d}
+.demo-filter-toolbar .search-box input{min-width:0;width:100%}
+.demo-design-code{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:8px 10px;border:1px solid rgba(226,190,108,.4);border-radius:9px;background:rgba(218,177,91,.08)}
+.demo-design-code span{font-size:8px;font-weight:800;letter-spacing:.13em;color:#e8c775}
+.demo-design-code strong{margin:0!important;font:800 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace!important;color:#fff4ca!important;letter-spacing:.02em}
+.demo-card-type{margin-bottom:3px}
+.demo-meta-row{align-items:flex-start;flex-direction:column;gap:7px}
+.demo-price-hint{color:#fff8df!important;font-size:12px!important;font-weight:800}
+.price-amount{color:#fff!important;text-shadow:0 1px 12px rgba(235,199,112,.18)}
+.price-card .price-amount{color:#fff!important}
+@media(max-width:900px){.demo-category-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.demo-category-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.demo-category-tile{min-height:122px;padding:13px}.demo-filter-toolbar{grid-template-columns:1fr;gap:9px}.demo-filter-toolbar .search-box,.demo-filter-toolbar .select-wrap{width:100%}.demo-design-code{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(max-width:390px){.demo-category-directory{grid-template-columns:1fr}}
+
+/* Search, category and price controls now drive the same demo catalogue. */
+.store-toolbar{display:grid;grid-template-columns:minmax(240px,1fr) minmax(150px,210px) minmax(150px,210px);align-items:center}
+#store-demo-results-count{margin:0 0 12px;color:#f2d68e;font-size:12px;font-weight:800}
+@media(max-width:767px){.store-toolbar{grid-template-columns:minmax(0,1fr)}#store-demo-results-count{margin-bottom:10px}}
