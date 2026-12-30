@@ -9,5 +9,6 @@
   "previewImage": "assets/previews/mini-website.svg",
   "status": "live-demo",
   "hasBusinessCardOG": true,
-  "ogImage": "assets/og-cards/repair-services-share-v2.jpg"
+  "ogImage": "assets/og-cards/repair-services-share-v2.jpg",
+  "demoCode": "DC-REP-001"
 }

@@ -9,5 +9,6 @@
   "previewImage": "assets/previews/event-signature.svg",
   "status": "live-demo",
   "hasBusinessCardOG": false,
-  "ogImage": "assets/og-cards/events-share-v2.jpg"
+  "ogImage": "assets/og-cards/events-share-v2.jpg",
+  "demoCode": "DC-WED-001"
 }
