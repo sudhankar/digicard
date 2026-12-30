@@ -1,18 +1,28 @@
-# Add more DIGICARD demo websites
+# DIGICARD Demo folders
 
-The marketplace reads the generated `data/demos.json` catalogue to render both category selectors, preview cards, pricing references and enquiry selections. Each demo lives in its own folder with an `index.html` and a `demo.json` file.
+हर demo के लिए category के अंदर अलग folder रखें:
 
-## Add another Computer Shop design
+```text
+demos/
+  salon/
+    salon1/
+      index.html
+      demo.json
+      css/
+      js/
+      assets/
+      components/
+    salon2/
+      index.html
+      demo.json
+      css/
+      js/
+      assets/
+```
 
-1. Create a new folder such as `demos/computer-shop/modern/`.
-2. Add a complete independent website as `demos/computer-shop/modern/index.html`.
-3. Add `demos/computer-shop/modern/demo.json` with a unique `id`, display `name`, `category: "computer-shop"`, description, matching product code/category, and optional `ogImage` / `previewImage` paths.
-4. Commit and push the folder. When the included GitHub Actions Pages workflow is enabled, it scans every `demos/**/demo.json` file, regenerates `data/demos.json` and deploys automatically.
-
-For nested pages, use correct relative depths when linking the shared sample assets. For example, from `demos/computer-shop/modern/index.html`, use `../../assets/sample.css` and `../../assets/sample.js`.
-
-If GitHub Pages is still configured as **Deploy from a branch** rather than **GitHub Actions**, run `node tools/build-demo-catalog.js` from the project root after adding a demo and commit the regenerated `data/demos.json` too.
-
-Add a new category slug to `data/demo-categories.json` before assigning it to any demo. Keep its `productCode` and `productCategory` aligned with `data/products.json` / `data/pricing.json`. See the main README for the full `demo.json` example and the client Open Graph visiting-card guide.
-
-Sample form submissions are preview-only; connect genuine owner-approved contact details and an enquiry provider before publishing a customer version.
+- `demo.json` में unique `id`, `name`, existing `category`, `description`, `productCategory`, valid `productCode`, `url` और OG fields रखें।
+- `demoCode` खाली छोड़ें; `node tools/build-site.js` इसे category prefix से generate करेगा। GitHub Actions generated code को `demo.json` में save करती है।
+- `productCode` मौजूदा `data/products.json` record से match होना चाहिए। उस product से जुड़ी कीमत `data/pricing.json` से inherit होगी।
+- Demo-specific अलग price के लिए optional `priceOverride`, `packageNameOverride`, `validityOverride` दें।
+- CSS/JS/images/components को उसी demo folder में रखें और relative paths (`./css/style.css`) इस्तेमाल करें।
+- Category ID पहले से `data/demo-categories.json` में होना चाहिए। नई category के लिए वहाँ entry और 3-letter `codePrefix` जोड़ें।
