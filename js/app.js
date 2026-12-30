@@ -7,7 +7,7 @@
   const PRICING_URL = new URL('data/pricing.json', BASE_URL).href;
   const DEMOS_URL = new URL('data/demos.json', BASE_URL).href;
   const assetUrl = path => new URL(String(path || '').replace(/^\/+/, ''), BASE_URL).href;
-  const state = { products: [], pricing: [], demoCategories: [], demos: [], category: 'all', query: '', priceRange: 'all', sort: 'featured', galleryCategory: 'all', storeDemoCategory: 'all', selectedProduct: null, selectedPackage: null, selectedDemo: null, enquiryBusy: false, paymentBusy: false };
+  const state = { products: [], pricing: [], demoCategories: [], demos: [], category: 'all', query: '', priceRange: 'all', sort: 'featured', galleryCategory: 'all', storeDemoCategory: 'all', selectedProduct: null, selectedPackage: null, selectedDemo: null, enquiryOpenedAt: 0, enquiryBusy: false, paymentBusy: false };
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -89,38 +89,78 @@
     if ([...select.options].some(option => option.value === selected)) select.value = selected;
   }
 
-  function priceForDemo(demo) {
+  function demoPriceValue(demo) {
+    if (demo && demo.priceOverride != null && Number.isFinite(Number(demo.priceOverride))) return Number(demo.priceOverride);
     const pkg = state.pricing.find(item => item.productCode === demo.productCode && item.availability === 'available');
-    return pkg ? `${money(pkg.price)} / ${pkg.validity} · ${pkg.name}` : 'Price confirmed with package selection';
+    if (pkg) return Number(pkg.price);
+    const product = getProduct(demo.productCode);
+    return product ? Number(product.price) : NaN;
   }
 
-  function renderDemoCard(demo, compact = false) {
+  function demoPriceLabel(demo) {
+    if (demo.priceOverride != null && Number.isFinite(Number(demo.priceOverride))) {
+      return `${money(demo.priceOverride)} / ${demo.validityOverride || 'package'}${demo.packageNameOverride ? ` · ${demo.packageNameOverride}` : ''}`;
+    }
+    const pkg = state.pricing.find(item => item.productCode === demo.productCode && item.availability === 'available');
+    if (pkg) return `${money(pkg.price)} / ${pkg.validity} · ${pkg.name}`;
+    const product = getProduct(demo.productCode);
+    return product ? `${money(product.price)} / ${product.billingPeriod}` : 'Price on request';
+  }
+
+  function filteredDemos(categoryId = 'all') {
+    let list = demosForCategory(categoryId);
+    if (state.category === 'business-card') list = list.filter(item => item.group === 'business' && item.hasBusinessCardOG);
+    else if (state.category === 'mini-website') list = list.filter(item => item.productCategory === 'mini-website' && item.group !== 'event');
+    else if (state.category === 'event-invitation') list = list.filter(item => item.productCategory === 'event-invitation' || item.group === 'event');
+    const query = state.query.trim().toLowerCase();
+    if (query) list = list.filter(item => {
+      const category = getDemoCategory(item.category);
+      return [item.name, item.demoCode, item.id, item.productCode, item.description, item.category, category?.name]
+        .filter(Boolean).join(' ').toLowerCase().includes(query);
+    });
+    if (state.priceRange === 'under-1000') list = list.filter(item => demoPriceValue(item) < 1000);
+    if (state.priceRange === '1000-2000') list = list.filter(item => demoPriceValue(item) >= 1000 && demoPriceValue(item) <= 2000);
+    if (state.priceRange === 'over-2000') list = list.filter(item => demoPriceValue(item) > 2000);
+    if (state.sort === 'price-asc') list.sort((a,b) => demoPriceValue(a) - demoPriceValue(b));
+    else if (state.sort === 'price-desc') list.sort((a,b) => demoPriceValue(b) - demoPriceValue(a));
+    else if (state.sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+    return list;
+  }
+
+  function renderDemoCard(demo) {
     const category = getDemoCategory(demo.category) || demo;
-    const preview = demo.previewImage ? assetUrl(demo.previewImage) : '';
     const isBusiness = demo.group === 'business' || category.group === 'business';
     const ogBadge = (demo.hasBusinessCardOG ?? category.hasBusinessCardOG) ? '<span class="demo-og-pill">Visiting-card OG preview</span>' : '<span class="demo-og-pill">Social preview included</span>';
+    const designCode = demo.demoCode || 'Code generated at build';
     return `<article class="demo-gallery-card demo-registry-card reveal">
       <div class="demo-card-visual" aria-hidden="true"><span class="demo-visual-monogram">${escapeHTML((category.name || demo.name || 'D').slice(0,1).toUpperCase())}</span><span class="demo-visual-lines"><i></i><i></i><i></i></span><small>${isBusiness ? 'BUSINESS WEBSITE' : 'EVENT EXPERIENCE'}</small></div>
       <div class="demo-card-type">${escapeHTML(category.name || category.id)} · ${isBusiness ? 'Business' : 'Event'}</div>
+      <div class="demo-design-code"><span>DESIGN CODE</span><strong>${escapeHTML(designCode)}</strong></div>
       <strong>${escapeHTML(demo.name)}</strong><p>${escapeHTML(demo.description || category.description || '')}</p>
-      <div class="demo-meta-row">${ogBadge}<span class="demo-price-hint">${escapeHTML(priceForDemo(demo))}</span></div>
+      <div class="demo-meta-row">${ogBadge}<span class="demo-price-hint">${escapeHTML(demoPriceLabel(demo))}</span></div>
       <div class="demo-card-actions"><a class="button button-secondary" href="${escapeHTML(assetUrl(demo.url))}" target="_blank" rel="noopener noreferrer">View Preview ↗</a><button class="button button-primary" type="button" data-request-demo="${escapeHTML(demo.id)}">Choose This Design</button></div>
     </article>`;
   }
 
-  function renderDemoGrid(target, categoryId, countTarget) {
+  function renderDemoGrid(target, categoryId, countTarget, applyFilters = false) {
     if (!target) return;
-    const list = demosForCategory(categoryId);
-    target.innerHTML = list.length ? list.map(demo => renderDemoCard(demo)).join('') : '<div class="empty-state"><strong>No demos in this category yet.</strong><p>Add a demo folder and demo.json file, then regenerate the catalogue.</p></div>';
-    if (countTarget) countTarget.textContent = `${list.length} ${list.length === 1 ? 'design' : 'designs'} available`;
+    const list = applyFilters ? filteredDemos(categoryId) : demosForCategory(categoryId);
+    target.innerHTML = list.length ? list.map(demo => renderDemoCard(demo)).join('') : '<div class="empty-state"><strong>No designs match your selection.</strong><p>Try another search or budget, or reset the catalogue filters.</p><button type="button" class="button button-secondary" data-clear-demo-filters>Clear filters</button></div>';
+    if (countTarget) countTarget.textContent = `${list.length} ${list.length === 1 ? 'design' : 'designs'} found`;
     target.querySelectorAll('.reveal').forEach(item => item.classList.add('is-visible'));
   }
 
+  function renderDemoCategoryDirectory() {
+    const target = $('#demo-category-directory');
+    if (!target) return;
+    const counts = state.demos.reduce((acc, item) => { acc[item.category] = (acc[item.category] || 0) + 1; return acc; }, {});
+    target.innerHTML = state.demoCategories.map(category => `<button type="button" class="demo-category-tile" data-browse-category="${escapeHTML(category.id)}"><span>${escapeHTML(category.group === 'event' ? 'EVENT / OCCASION' : 'BUSINESS')}</span><strong>${escapeHTML(category.name)}</strong><small>${counts[category.id] || 0} ${(counts[category.id] || 0) === 1 ? 'design' : 'designs'}</small><b>Browse designs ↗</b></button>`).join('');
+  }
+
   function renderDemoBrowsers() {
-    fillDemoCategorySelect($('#gallery-category-select'), state.galleryCategory);
     fillDemoCategorySelect($('#store-demo-category'), state.storeDemoCategory);
-    renderDemoGrid($('#demo-gallery-grid'), state.galleryCategory, $('#gallery-results-count'));
-    renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory);
+    renderDemoCategoryDirectory();
+    renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true);
   }
 
   function renderRelatedDemos(product) {
@@ -260,53 +300,75 @@
     const priceSelect = $('#enquiry-price');
     const demoCategorySelect = $('#enquiry-demo-category');
     const demoSelect = $('#enquiry-demo-design');
+    const designCodeInput = $('#enquiry-demo-code');
     fillDemoCategorySelect(demoCategorySelect, demoItem?.category || demoCategorySelect?.value || '', false);
     const activeDemoCategory = demoItem?.category || demoCategorySelect?.value || '';
     const matchingDemos = state.demos.filter(item => !activeDemoCategory || item.category === activeDemoCategory);
-    if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + matchingDemos.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('');
+    if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + matchingDemos.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.demoCode || item.id)} — ${escapeHTML(item.name)}</option>`).join('');
     if (demoItem && demoSelect) demoSelect.value = demoItem.id;
+    if (designCodeInput) designCodeInput.value = demoItem?.demoCode || '';
     const businessType = $('#enquiry-business-type');
-    if (businessType && demoItem) businessType.value = (getDemoCategory(demoItem.category)?.name || demoItem.category);
+    if (businessType && demoItem) businessType.value = getDemoCategory(demoItem.category)?.name || demoItem.category;
+
+    const chosenCode = demoItem?.productCode || product?.id || packageItem?.productCode || '';
     const productOptions = state.products.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.id)} — ${escapeHTML(item.name)}</option>`).join('');
-    codeSelect.innerHTML = '<option value="">General enquiry / choose a product</option>' + productOptions;
-    const chosenCode = product?.id || packageItem?.productCode || '';
+    codeSelect.innerHTML = '<option value="">Choose a product</option>' + productOptions;
     codeSelect.value = chosenCode;
-    const relevantPackages = state.pricing.filter(item => !item.productCode || !chosenCode || item.productCode === chosenCode);
-    packageSelect.innerHTML = '<option value="">Choose a package</option>' + relevantPackages.map(item => `<option value="${escapeHTML(item.name)} — ${escapeHTML(item.type)}" data-price="${Number(item.price)}" data-validity="${escapeHTML(item.validity || '')}">${escapeHTML(item.name)} — ${escapeHTML(item.type)}</option>`).join('');
-    if (packageItem) packageSelect.value = `${packageItem.name} — ${packageItem.type}`;
-    else if (product?.packageName) {
-      const match = [...packageSelect.options].find(option => option.value.startsWith(product.packageName));
-      if (match) packageSelect.value = match.value;
-    }
-    const currentProduct = getProduct(chosenCode);
-    const priceOptions = [];
-    if (currentProduct) priceOptions.push({ value: `${money(currentProduct.price)} / ${currentProduct.billingPeriod}`, label: `${money(currentProduct.price)} / ${currentProduct.billingPeriod}` });
-    [...packageSelect.options].slice(1).forEach(option => { if (option.dataset.price) priceOptions.push({ value: `${money(option.dataset.price)} / ${option.dataset.validity}`, label: `${money(option.dataset.price)} / ${option.dataset.validity}` }); });
+    codeSelect.required = Boolean(demoItem || product || packageItem);
+    packageSelect.required = Boolean(demoItem || product || packageItem);
+    priceSelect.required = Boolean(demoItem || product || packageItem);
+
+    const relevantPackages = state.pricing.filter(item => item.availability === 'available' && (!chosenCode || item.productCode === chosenCode));
+    const customOption = demoItem && demoItem.priceOverride != null && Number.isFinite(Number(demoItem.priceOverride))
+      ? `<option value="demo-custom:${escapeHTML(demoItem.id)}" data-price="${Number(demoItem.priceOverride)}" data-validity="${escapeHTML(demoItem.validityOverride || product?.billingPeriod || 'package')}">${escapeHTML(demoItem.packageNameOverride || 'Selected design price')} — ${escapeHTML(money(demoItem.priceOverride))}</option>` : '';
+    packageSelect.innerHTML = '<option value="">Choose a package</option>' + customOption + relevantPackages.map(item => `<option value="${escapeHTML(item.id)}" data-product-code="${escapeHTML(item.productCode || '')}" data-price="${Number(item.price)}" data-validity="${escapeHTML(item.validity || '')}">${escapeHTML(item.name)} — ${escapeHTML(item.type)}</option>`).join('');
+
+    let selectedPackageValue = '';
+    if (demoItem?.priceOverride != null && Number.isFinite(Number(demoItem.priceOverride))) selectedPackageValue = `demo-custom:${demoItem.id}`;
+    else if (packageItem) selectedPackageValue = packageItem.id;
+    else if (product?.packageName) selectedPackageValue = relevantPackages.find(item => item.name === product.packageName)?.id || '';
+    if (selectedPackageValue && [...packageSelect.options].some(option => option.value === selectedPackageValue)) packageSelect.value = selectedPackageValue;
+
+    const priceOptions = [...packageSelect.options].slice(1).filter(option => option.dataset.price).map(option => ({ value: `${money(option.dataset.price)} / ${option.dataset.validity}`, label: `${money(option.dataset.price)} / ${option.dataset.validity}` }));
+    if (!priceOptions.length && product) priceOptions.push({ value: `${money(product.price)} / ${product.billingPeriod}`, label: `${money(product.price)} / ${product.billingPeriod}` });
     priceSelect.innerHTML = '<option value="">Choose a displayed price</option>' + priceOptions.map(item => `<option value="${escapeHTML(item.value)}">${escapeHTML(item.label)}</option>`).join('');
-    const desiredPrice = packageItem ? `${money(packageItem.price)} / ${packageItem.validity}` : currentProduct ? `${money(currentProduct.price)} / ${currentProduct.billingPeriod}` : '';
-    if (desiredPrice) priceSelect.value = desiredPrice;
-    codeSelect.onchange = () => { state.selectedProduct = getProduct(codeSelect.value) || null; state.selectedPackage = null; populateEnquiryChoices(state.selectedProduct, null); };
+    const selectedOption = packageSelect.selectedOptions[0];
+    const desiredPrice = selectedOption?.dataset.price ? `${money(selectedOption.dataset.price)} / ${selectedOption.dataset.validity}` : (product ? `${money(product.price)} / ${product.billingPeriod}` : '');
+    if (desiredPrice && [...priceSelect.options].some(option => option.value === desiredPrice)) priceSelect.value = desiredPrice;
+
+    codeSelect.onchange = () => {
+      state.selectedProduct = getProduct(codeSelect.value) || null;
+      state.selectedPackage = null;
+      const retainedDemo = state.selectedDemo && state.selectedDemo.productCode === codeSelect.value ? state.selectedDemo : null;
+      populateEnquiryChoices(state.selectedProduct, null, retainedDemo);
+    };
     packageSelect.onchange = () => {
       const option = packageSelect.selectedOptions[0];
-      if (option?.dataset.price) { const candidate = `${money(option.dataset.price)} / ${option.dataset.validity}`; if ([...priceSelect.options].some(item => item.value === candidate)) priceSelect.value = candidate; }
+      const candidate = option?.dataset.price ? `${money(option.dataset.price)} / ${option.dataset.validity}` : '';
+      if (candidate && [...priceSelect.options].some(item => item.value === candidate)) priceSelect.value = candidate;
+      if (option?.dataset.productCode) {
+        codeSelect.value = option.dataset.productCode;
+        state.selectedProduct = getProduct(option.dataset.productCode) || state.selectedProduct;
+      }
+      state.selectedPackage = option && !String(option.value).startsWith('demo-custom:') ? getPackage(option.value) : null;
     };
     if (demoCategorySelect) demoCategorySelect.onchange = () => {
       const selectedCategory = demoCategorySelect.value;
       const category = getDemoCategory(selectedCategory);
       if (businessType && category) businessType.value = category.name;
       const list = state.demos.filter(item => item.category === selectedCategory);
-      if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + list.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('');
+      if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + list.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.demoCode || item.id)} — ${escapeHTML(item.name)}</option>`).join('');
+      if (designCodeInput) designCodeInput.value = '';
       state.selectedDemo = null;
     };
     if (demoSelect) demoSelect.onchange = () => {
       const selected = getDemo(demoSelect.value) || null;
-      state.selectedDemo = selected;
       if (selected) {
-        const selectedProduct = getProduct(selected.productCode) || state.products.find(item => item.category === selected.productCategory) || product || null;
-        const selectedPackage = selectedProduct ? state.pricing.find(item => item.productCode === selectedProduct.id && item.availability === 'available') || null : null;
-        populateEnquiryChoices(selectedProduct, selectedPackage, selected);
+        const selectedProduct = getProduct(selected.productCode) || null;
+        const selectedPackage = selected.priceOverride == null ? (state.pricing.find(item => item.productCode === selected.productCode && item.availability === 'available') || null) : null;
         state.selectedProduct = selectedProduct;
         state.selectedPackage = selectedPackage;
+        populateEnquiryChoices(selectedProduct, selectedPackage, selected);
       }
     };
   }
@@ -315,6 +377,7 @@
     state.selectedProduct = product || null;
     state.selectedPackage = packageItem || null;
     state.selectedDemo = demoItem || null;
+    state.enquiryOpenedAt = Date.now();
     const form = $('#enquiry-form');
     form.reset();
     populateEnquiryChoices(product, packageItem, demoItem);
@@ -379,7 +442,10 @@
     const number = String(CONFIG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
     if (!number) return '';
     const message = [
-      `DIGICARD enquiry — ${data.product_code || 'General enquiry'}`,
+      `DIGICARD enquiry — ${data.demo_code || data.product_code || 'General enquiry'}`,
+      `Design: ${data.selected_demo || 'Not selected'}`,
+      `Design code: ${data.demo_code || 'Not selected'}`,
+      `Product code: ${data.product_code || ''}`,
       `Name: ${data.customer_name || ''}`,
       `Phone: ${data.phone || ''}`,
       `Email: ${data.email || ''}`,
@@ -416,12 +482,31 @@
     const status = $('#enquiry-status');
     if (!form.reportValidity()) return;
     const formData = new FormData(form);
-    if (String(formData.get('botcheck') || '').trim()) return;
+    if (String(formData.get('botcheck') || '').trim() || String(formData.get('company_website') || '').trim()) return;
+    if (!state.enquiryOpenedAt || Date.now() - state.enquiryOpenedAt < 5000) {
+      setFormStatus(status, 'Please review your selections and details for a few seconds before submitting.', 'error');
+      return;
+    }
+    try {
+      const lastSent = Number(localStorage.getItem('digicard_enquiry_last_sent') || 0);
+      if (lastSent && Date.now() - lastSent < 60000) {
+        setFormStatus(status, 'An enquiry was just submitted from this browser. Please wait one minute before sending another.', 'error');
+        return;
+      }
+    } catch { /* Storage may be disabled; honeypot and timing checks still apply. */ }
     const data = Object.fromEntries(formData.entries());
+    const packageSelect = $('#enquiry-package');
+    const selectedPackageOption = packageSelect?.selectedOptions?.[0];
+    if (selectedPackageOption?.value) {
+      data.package_id = selectedPackageOption.value;
+      data.selected_package = selectedPackageOption.textContent.trim();
+    }
     const submittedDemo = getDemo(data.selected_demo) || state.selectedDemo;
     if (submittedDemo) {
       data.selected_demo = submittedDemo.name;
+      data.demo_code = submittedDemo.demoCode || '';
       data.demo_category = getDemoCategory(submittedDemo.category)?.name || submittedDemo.category;
+      data.product_code = submittedDemo.productCode || data.product_code;
     }
     const product = state.selectedProduct;
     const mode = selectedMode(product);
@@ -431,6 +516,7 @@
       return;
     }
     if (mode === 'whatsapp') {
+      try { localStorage.setItem('digicard_enquiry_last_sent', String(Date.now())); } catch {}
       window.location.href = waUrl;
       return;
     }
@@ -442,7 +528,9 @@
     const code = data.product_code || 'GENERAL';
     const name = String(data.customer_name || '').trim().replace(/[\r\n|]+/g, ' ');
     try {
-      await submitToWeb3Forms(data, `DIGICARD NEW ENQUIRY | ${code} | ${name}`);
+      const designCode = data.demo_code || '';
+      await submitToWeb3Forms(data, `DIGICARD NEW ENQUIRY | ${designCode || code} | ${name}`);
+      try { localStorage.setItem('digicard_enquiry_last_sent', String(Date.now())); } catch {}
       setFormStatus(status, 'Your enquiry has been sent successfully. Thank you — the DIGICARD team can now follow up using the contact details you provided.', 'success');
       submit.textContent = 'Enquiry sent ✓';
       if (mode === 'both' && waUrl) {
@@ -489,22 +577,31 @@
   }
 
   function initStoreEvents() {
-    $('#product-search')?.addEventListener('input', event => { state.query = event.target.value; renderProducts(); });
-    $('#price-filter')?.addEventListener('change', event => { state.priceRange = event.target.value; renderProducts(); });
-    $('#sort-products')?.addEventListener('change', event => { state.sort = event.target.value; renderProducts(); });
-    $('#gallery-category-select')?.addEventListener('change', event => { state.galleryCategory = event.target.value; renderDemoGrid($('#demo-gallery-grid'), state.galleryCategory, $('#gallery-results-count')); });
-    $('#store-demo-category')?.addEventListener('change', event => { state.storeDemoCategory = event.target.value; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory); });
-    ['#demo-gallery-grid', '#store-demo-preview-grid'].forEach(selector => $(selector)?.addEventListener('click', event => {
+    $('#product-search')?.addEventListener('input', event => { state.query = event.target.value; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); });
+    $('#price-filter')?.addEventListener('change', event => { state.priceRange = event.target.value; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); });
+    $('#sort-products')?.addEventListener('change', event => { state.sort = event.target.value; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); });
+    $('#store-demo-category')?.addEventListener('change', event => { state.storeDemoCategory = event.target.value; state.category = 'all'; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); });
+    $('#demo-category-directory')?.addEventListener('click', event => { const button = event.target.closest('[data-browse-category]'); if (!button) return; state.storeDemoCategory = button.dataset.browseCategory; state.category = 'all'; const select = $('#store-demo-category'); if (select) select.value = state.storeDemoCategory; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); $('#store').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#store-demo-preview-grid')?.addEventListener('click', event => {
+      if (event.target.closest('[data-clear-demo-filters]')) {
+        state.query = ''; state.priceRange = 'all'; state.sort = 'featured'; state.category = 'all'; state.storeDemoCategory = 'all';
+        if ($('#product-search')) $('#product-search').value = '';
+        if ($('#price-filter')) $('#price-filter').value = 'all';
+        if ($('#sort-products')) $('#sort-products').value = 'featured';
+        if ($('#store-demo-category')) $('#store-demo-category').value = 'all';
+        renderDemoGrid($('#store-demo-preview-grid'), 'all', $('#store-demo-results-count'), true);
+        return;
+      }
       const button = event.target.closest('[data-request-demo]');
       if (!button) return;
       const demo = getDemo(button.dataset.requestDemo);
       if (!demo) return;
-      const product = getProduct(demo.productCode) || state.products.find(item => item.category === demo.productCategory) || null;
-      const packageItem = state.pricing.find(item => product && item.productCode === product.id && item.availability === 'available') || null;
+      const product = getProduct(demo.productCode) || null;
+      const packageItem = demo.priceOverride != null ? null : (state.pricing.find(item => product && item.productCode === product.id && item.availability === 'available') || null);
       openEnquiry(product, packageItem, demo);
-    }));
-    $$('.filter-chip').forEach(chip => chip.addEventListener('click', () => { state.category = chip.dataset.filter; renderProducts(); }));
-    $$('[data-category-link]').forEach(link => link.addEventListener('click', () => { state.category = link.dataset.categoryLink; setTimeout(renderProducts, 0); }));
+    });
+    $$('.filter-chip').forEach(chip => chip.addEventListener('click', () => { state.category = chip.dataset.filter; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); }));
+    $$('[data-category-link]').forEach(link => link.addEventListener('click', () => { state.category = link.dataset.categoryLink; state.storeDemoCategory = 'all'; const select = $('#store-demo-category'); if (select) select.value = 'all'; renderDemoGrid($('#store-demo-preview-grid'), 'all', $('#store-demo-results-count'), true); }));
     $('#product-grid')?.addEventListener('pointermove', event => {
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       const card = event.target.closest('.product-card');
@@ -527,7 +624,7 @@
       const clear = event.target.closest('[data-clear-filters]');
       if (view) openProduct(view.dataset.viewProduct);
       else if (request) openEnquiry(getProduct(request.dataset.requestProduct), null);
-      else if (clear) { state.category = 'all'; state.query = ''; state.priceRange = 'all'; state.sort = 'featured'; $('#product-search').value = ''; $('#price-filter').value = 'all'; $('#sort-products').value = 'featured'; renderProducts(); }
+      else if (clear) { state.category = 'all'; state.query = ''; state.priceRange = 'all'; state.sort = 'featured'; $('#product-search').value = ''; $('#price-filter').value = 'all'; $('#sort-products').value = 'featured'; renderProducts(); renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); }
     });
     $('#product-modal-content')?.addEventListener('click', event => {
       const request = event.target.closest('[data-modal-request]');
@@ -577,8 +674,9 @@
       state.products = productsResult.value;
       renderProducts();
     } else {
-      $('#product-grid').innerHTML = '<div class="empty-state"><strong>Collection unavailable.</strong><p>Please check the product JSON file and reload this page.</p></div>';
-      $('#product-grid').setAttribute('aria-busy', 'false');
+      const productGrid = $('#product-grid');
+      if (productGrid) { productGrid.innerHTML = '<div class="empty-state"><strong>Collection unavailable.</strong><p>Please check the product JSON file and reload this page.</p></div>'; productGrid.setAttribute('aria-busy', 'false'); }
+      console.error('DIGICARD product catalogue could not be loaded:', productsResult.reason);
     }
     if (pricingResult.status === 'fulfilled' && Array.isArray(pricingResult.value)) {
       state.pricing = pricingResult.value;
