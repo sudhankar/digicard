@@ -76,14 +76,46 @@ function writeSocialMeta({ htmlPath, item, category, pageUrl }) {
   fs.writeFileSync(htmlPath, html);
 }
 walk(DEMOS);
+files.sort((a, b) => path.relative(DEMOS, a).localeCompare(path.relative(DEMOS, b)));
 const ids = new Set();
-let metaCount = 0;
-const demos = files.map(file => {
-  const item = JSON.parse(fs.readFileSync(file, 'utf8'));
+const demoCodes = new Set();
+const productRecords = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'products.json'), 'utf8'));
+const productIds = new Set(productRecords.map(product => product.id));
+const loaded = files.map(file => ({ file, item: JSON.parse(fs.readFileSync(file, 'utf8')) }));
+const nextCodeByCategory = new Map();
+// Respect all already-issued codes. New demos receive the next unused number in their category.
+for (const { file, item } of loaded) {
   if (!item.id || !item.name || !item.category) throw new Error(`Missing id/name/category in ${path.relative(ROOT, file)}`);
-  if (!categoryMap.has(item.category)) throw new Error(`Unknown category "${item.category}" in ${path.relative(ROOT, file)}`);
+  const category = categoryMap.get(item.category);
+  if (!category) throw new Error(`Unknown category "${item.category}" in ${path.relative(ROOT, file)}`);
+  if (!item.productCode || !productIds.has(item.productCode)) throw new Error(`Unknown or missing productCode for ${item.id}: ${item.productCode || '(empty)'}`);
   if (ids.has(item.id)) throw new Error(`Duplicate demo id: ${item.id}`);
   ids.add(item.id);
+  if (item.demoCode) {
+    const match = String(item.demoCode).match(/^DC-([A-Z0-9]{3})-(\d{3,})$/);
+    if (!match || match[1] !== category.codePrefix) throw new Error(`Invalid demoCode for ${item.id}: ${item.demoCode}; expected prefix DC-${category.codePrefix}-`);
+    if (demoCodes.has(item.demoCode)) throw new Error(`Duplicate demoCode: ${item.demoCode}`);
+    demoCodes.add(item.demoCode);
+    nextCodeByCategory.set(item.category, Math.max(nextCodeByCategory.get(item.category) || 0, Number(match[2])));
+  }
+  if (item.priceOverride != null && (!Number.isFinite(Number(item.priceOverride)) || Number(item.priceOverride) < 0)) throw new Error(`Invalid priceOverride for ${item.id}`);
+}
+// Assign stable codes only once; existing demoCode values are never renumbered.
+for (const record of loaded) {
+  const { file, item } = record;
+  if (!item.demoCode) {
+    const category = categoryMap.get(item.category);
+    const next = (nextCodeByCategory.get(item.category) || 0) + 1;
+    const code = `DC-${category.codePrefix}-${String(next).padStart(3, '0')}`;
+    if (demoCodes.has(code)) throw new Error(`Generated duplicate demoCode: ${code}`);
+    item.demoCode = code;
+    demoCodes.add(code);
+    nextCodeByCategory.set(item.category, next);
+    fs.writeFileSync(file, JSON.stringify(item, null, 2) + '\n');
+  }
+}
+let metaCount = 0;
+const demos = loaded.map(({ file, item }) => {
   const folder = path.dirname(file);
   const indexPath = path.join(folder, 'index.html');
   const url = item.url || (fs.existsSync(indexPath) ? path.relative(ROOT, indexPath).split(path.sep).join('/') : '');
