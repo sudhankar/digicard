@@ -249,22 +249,56 @@
     </article>`).join('');
   }
 
+  let modalScrollY = 0;
+
+  function lockPageScroll() {
+    if (document.body.classList.contains('modal-open')) return;
+    modalScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+    document.body.style.setProperty('--modal-scroll-top', `${-modalScrollY}px`);
+  }
+
+  function unlockPageScroll() {
+    if ($('dialog[open]')) return;
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+    document.body.style.removeProperty('--modal-scroll-top');
+    window.scrollTo(0, modalScrollY);
+  }
+
   function openDialog(dialog) {
-    if (!dialog) return;
+    if (!dialog || dialog.open) return;
+    lockPageScroll();
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
-    document.body.classList.add('modal-open');
   }
-  function closeDialog(dialog) {
+
+  function closeDialog(dialog, keepPageLocked = false) {
     if (!dialog) return;
-    if (typeof dialog.close === 'function') dialog.close(); else dialog.removeAttribute('open');
-    if (!$('dialog[open]')) document.body.classList.remove('modal-open');
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    if (!keepPageLocked) unlockPageScroll();
   }
+
+  function syncModalVisualViewport() {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const root = document.documentElement;
+    root.style.setProperty('--modal-visual-left', `${viewport.offsetLeft}px`);
+    root.style.setProperty('--modal-visual-top', `${viewport.offsetTop}px`);
+    root.style.setProperty('--modal-visual-width', `${viewport.width}px`);
+    root.style.setProperty('--modal-visual-height', `${viewport.height}px`);
+  }
+
   function initDialogs() {
+    syncModalVisualViewport();
+    window.visualViewport?.addEventListener('resize', syncModalVisualViewport, { passive: true });
+    window.visualViewport?.addEventListener('scroll', syncModalVisualViewport, { passive: true });
     $$('dialog').forEach(dialog => {
       $('.modal-close', dialog)?.addEventListener('click', () => closeDialog(dialog));
       dialog.addEventListener('click', event => { if (event.target === dialog) closeDialog(dialog); });
-      dialog.addEventListener('close', () => { if (!$('dialog[open]')) document.body.classList.remove('modal-open'); });
+      dialog.addEventListener('close', unlockPageScroll);
     });
     $$('[data-open-enquiry]').forEach(button => button.addEventListener('click', () => openEnquiry(null, null)));
   }
@@ -429,7 +463,7 @@
 
   function openPayment(product, packageItem) {
     renderPayment(product, packageItem);
-    closeDialog($('#product-modal'));
+    closeDialog($('#product-modal'), true);
     openDialog($('#payment-modal'));
   }
 
