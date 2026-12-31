@@ -272,6 +272,7 @@
     lockPageScroll();
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+    syncModalVisualViewport();
   }
 
   function closeDialog(dialog, keepPageLocked = false) {
@@ -281,18 +282,38 @@
     if (!keepPageLocked) unlockPageScroll();
   }
 
+  let modalViewportSyncFrame = 0;
+
   function syncModalVisualViewport() {
-    const viewport = window.visualViewport;
-    if (!viewport) return;
-    const root = document.documentElement;
-    root.style.setProperty('--modal-visual-left', `${viewport.offsetLeft}px`);
-    root.style.setProperty('--modal-visual-top', `${viewport.offsetTop}px`);
-    root.style.setProperty('--modal-visual-width', `${viewport.width}px`);
-    root.style.setProperty('--modal-visual-height', `${viewport.height}px`);
+    // Pinch-zoom can fire visualViewport events many times per frame. The
+    // main page does not need these measurements; only an open dialog does.
+    if (!$('dialog[open]') || !window.visualViewport || modalViewportSyncFrame) return;
+
+    modalViewportSyncFrame = window.requestAnimationFrame(() => {
+      modalViewportSyncFrame = 0;
+      const activeDialog = $('dialog[open]');
+      const viewport = window.visualViewport;
+      if (!activeDialog || !viewport) return;
+
+      const root = document.documentElement;
+      const measurements = [
+        ['--modal-visual-left', viewport.offsetLeft],
+        ['--modal-visual-top', viewport.offsetTop],
+        ['--modal-visual-width', viewport.width],
+        ['--modal-visual-height', viewport.height]
+      ];
+
+      // Avoid invalidating layout when a browser reports an unchanged value.
+      measurements.forEach(([property, measurement]) => {
+        const value = `${Math.round(measurement * 100) / 100}px`;
+        if (root.style.getPropertyValue(property) !== value) {
+          root.style.setProperty(property, value);
+        }
+      });
+    });
   }
 
   function initDialogs() {
-    syncModalVisualViewport();
     window.visualViewport?.addEventListener('resize', syncModalVisualViewport, { passive: true });
     window.visualViewport?.addEventListener('scroll', syncModalVisualViewport, { passive: true });
     $$('dialog').forEach(dialog => {
