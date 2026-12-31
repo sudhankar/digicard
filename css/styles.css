@@ -1281,3 +1281,206 @@ main,
     font-size: 23px;
   }
 }
+
+/* Stable mobile layout and dialog scrolling (December 2026 refinement) */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+html.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.modal-open {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--modal-scroll-top, 0px);
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Keep the dialog frame on the viewport; only its inner panel scrolls. */
+dialog.modal[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(10px, env(safe-area-inset-top, 0px))
+    max(10px, env(safe-area-inset-right, 0px))
+    max(10px, env(safe-area-inset-bottom, 0px))
+    max(10px, env(safe-area-inset-left, 0px));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.modal-shell {
+  box-sizing: border-box;
+  flex: 0 1 800px;
+  width: min(800px, 100%);
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 22px;
+  scrollbar-gutter: stable;
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  float: none;
+  margin: 0 0 -36px auto;
+  flex: 0 0 auto;
+  touch-action: manipulation;
+}
+
+.modal-kicker {
+  padding-right: 48px;
+}
+
+@media (max-width: 767px) {
+  dialog.modal[open] {
+    padding: max(8px, env(safe-area-inset-top, 0px))
+      max(8px, env(safe-area-inset-right, 0px))
+      max(8px, env(safe-area-inset-bottom, 0px))
+      max(8px, env(safe-area-inset-left, 0px));
+  }
+
+  .modal-shell {
+    flex-basis: 100%;
+    width: 100%;
+    max-height: 100%;
+    border-radius: 18px;
+    scrollbar-gutter: auto;
+  }
+
+  .modal-shell-form {
+    padding: 20px 15px calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal-close {
+    width: 38px;
+    height: 38px;
+    margin-bottom: -38px;
+  }
+
+  .modal-kicker {
+    margin-top: 2px;
+    padding-right: 50px;
+  }
+
+  .modal-shell h2 {
+    font-size: clamp(23px, 6.4vw, 29px);
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-lede {
+    margin-bottom: 17px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .field,
+  .field-wide {
+    min-width: 0;
+    grid-column: auto;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .field textarea {
+    min-height: 104px;
+  }
+
+  .privacy-check {
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .privacy-check input {
+    flex: 0 0 auto;
+    margin-top: 3px;
+  }
+
+  .privacy-check span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .form-footnote {
+    font-size: 10px;
+    line-height: 1.55;
+  }
+}
+
+@media (max-height: 560px) {
+  dialog.modal[open] {
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal-shell-form {
+    padding-top: 14px;
+    padding-bottom: 16px;
+  }
+
+  .modal-shell h2 {
+    font-size: 23px;
+  }
+}
+
+/* Track the visible mobile viewport when the keyboard or pinch zoom is active. */
+dialog.modal[open] {
+  inset: auto;
+  top: var(--modal-visual-top, 0px);
+  left: var(--modal-visual-left, 0px);
+  right: auto;
+  bottom: auto;
+  width: var(--modal-visual-width, 100%);
+  height: var(--modal-visual-height, 100dvh);
+}
