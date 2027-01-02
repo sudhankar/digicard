@@ -8,6 +8,22 @@
   const DEMOS_URL = new URL('data/demos.json', BASE_URL).href;
   const assetUrl = path => new URL(String(path || '').replace(/^\/+/, ''), BASE_URL).href;
   const state = { products: [], pricing: [], demoCategories: [], demos: [], category: 'all', query: '', priceRange: 'all', sort: 'featured', galleryCategory: 'all', storeDemoCategory: 'all', selectedProduct: null, selectedPackage: null, selectedDemo: null, enquiryOpenedAt: 0, enquiryBusy: false, paymentBusy: false };
+  const REQUEST_BUSINESS_CATEGORIES = [
+    { id: 'request-clothing-store', name: 'Clothing & Garments / Boutique' },
+    { id: 'request-kirana-general-store', name: 'Kirana & General Store' },
+    { id: 'request-grocery-supermarket', name: 'Grocery & Supermarket' },
+    { id: 'request-mobile-electronics', name: 'Mobile & Electronics Shop' },
+    { id: 'request-medical-pharmacy', name: 'Medical & Pharmacy Store' },
+    { id: 'request-hardware-electrical', name: 'Hardware & Electrical Shop' },
+    { id: 'request-jewellery', name: 'Jewellery & Accessories' },
+    { id: 'request-gift-stationery', name: 'Gift & Stationery Shop' },
+    { id: 'request-furniture-home', name: 'Furniture & Home Decor' },
+    { id: 'request-bakery-sweets', name: 'Bakery & Sweets Shop' },
+    { id: 'request-automobile-garage', name: 'Automobile, Garage & Service Centre' },
+    { id: 'request-gym-fitness', name: 'Gym & Fitness Centre' },
+    { id: 'request-travel-tours', name: 'Travel & Tours' },
+    { id: 'request-other-business', name: 'Other — add your category', custom: true }
+  ];
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -77,6 +93,8 @@
 
   function getDemoCategory(id) { return state.demoCategories.find(item => item.id === id); }
 
+  function getRequestBusinessCategory(id) { return REQUEST_BUSINESS_CATEGORIES.find(item => item.id === id); }
+
   function getDemo(id) { return state.demos.find(item => item.id === id); }
 
   function demosForCategory(categoryId) { return state.demos.filter(item => categoryId === 'all' || item.category === categoryId); }
@@ -85,7 +103,9 @@
     if (!select) return;
     const counts = state.demos.reduce((acc, item) => { acc[item.category] = (acc[item.category] || 0) + 1; return acc; }, {});
     const options = includeAll ? '<option value="all">All categories</option>' : '<option value="">Choose category</option>';
-    select.innerHTML = options + state.demoCategories.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)} (${counts[item.id] || 0})</option>`).join('');
+    const demoOptions = state.demoCategories.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}${includeAll ? ` (${counts[item.id] || 0})` : ''}</option>`).join('');
+    const requestOptions = includeAll ? '' : `<optgroup label="More business categories">${REQUEST_BUSINESS_CATEGORIES.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('')}</optgroup>`;
+    select.innerHTML = options + demoOptions + requestOptions;
     if ([...select.options].some(option => option.value === selected)) select.value = selected;
   }
 
@@ -154,7 +174,7 @@
     const target = $('#demo-category-directory');
     if (!target) return;
     const counts = state.demos.reduce((acc, item) => { acc[item.category] = (acc[item.category] || 0) + 1; return acc; }, {});
-    target.innerHTML = state.demoCategories.map(category => `<button type="button" class="demo-category-tile" data-browse-category="${escapeHTML(category.id)}"><span>${escapeHTML(category.group === 'event' ? 'EVENT / OCCASION' : 'BUSINESS')}</span><strong>${escapeHTML(category.name)}</strong><small>${counts[category.id] || 0} ${(counts[category.id] || 0) === 1 ? 'design' : 'designs'}</small><b>Browse designs ↗</b></button>`).join('');
+    target.innerHTML = state.demoCategories.map(category => `<button type="button" class="demo-category-tile" data-browse-category="${escapeHTML(category.id)}"><span>${escapeHTML(category.group === 'event' ? 'EVENT / OCCASION' : 'BUSINESS')}</span><strong>${escapeHTML(category.name)}</strong><small>${counts[category.id] || 0} ${(counts[category.id] || 0) === 1 ? 'design' : 'designs'}</small><b>Browse designs ↗</b></button>`).join('') + `<button type="button" class="demo-category-tile" data-request-custom-category><span>ANY BUSINESS / PROFESSION</span><strong>Your category not listed?</strong><small>Kirana, garments, general store or any other business</small><b>Request a custom category ↗</b></button>`;
   }
 
   function renderDemoBrowsers() {
@@ -358,12 +378,25 @@
     const designCodeInput = $('#enquiry-demo-code');
     fillDemoCategorySelect(demoCategorySelect, demoItem?.category || demoCategorySelect?.value || '', false);
     const activeDemoCategory = demoItem?.category || demoCategorySelect?.value || '';
+    const requestedCategory = getRequestBusinessCategory(activeDemoCategory);
     const matchingDemos = state.demos.filter(item => !activeDemoCategory || item.category === activeDemoCategory);
-    if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + matchingDemos.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.demoCode || item.id)} — ${escapeHTML(item.name)}</option>`).join('');
+    if (demoSelect) {
+      demoSelect.innerHTML = requestedCategory
+        ? '<option value="">No ready-made demo yet — request a custom design</option>'
+        : '<option value="">Choose a demo design</option>' + matchingDemos.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.demoCode || item.id)} — ${escapeHTML(item.name)}</option>`).join('');
+      demoSelect.disabled = Boolean(requestedCategory);
+    }
     if (demoItem && demoSelect) demoSelect.value = demoItem.id;
     if (designCodeInput) designCodeInput.value = demoItem?.demoCode || '';
     const businessType = $('#enquiry-business-type');
-    if (businessType && demoItem) businessType.value = getDemoCategory(demoItem.category)?.name || demoItem.category;
+    const businessTypeLabel = $('#enquiry-business-type-label');
+    if (businessType) {
+      businessType.required = Boolean(requestedCategory?.custom);
+      businessType.placeholder = requestedCategory?.custom ? 'Enter your category, e.g. Kirana, boutique, hardware shop' : 'e.g. Kirana, clothing store, general store';
+      if (requestedCategory) businessType.value = requestedCategory.custom ? '' : requestedCategory.name;
+      else if (demoItem) businessType.value = getDemoCategory(demoItem.category)?.name || demoItem.category;
+    }
+    if (businessTypeLabel) businessTypeLabel.textContent = requestedCategory?.custom ? 'Enter your business category *' : 'Business / shop category';
 
     const chosenCode = demoItem?.productCode || product?.id || packageItem?.productCode || '';
     const productOptions = state.products.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.id)} — ${escapeHTML(item.name)}</option>`).join('');
@@ -410,9 +443,32 @@
     if (demoCategorySelect) demoCategorySelect.onchange = () => {
       const selectedCategory = demoCategorySelect.value;
       const category = getDemoCategory(selectedCategory);
-      if (businessType && category) businessType.value = category.name;
+      const requestCategory = getRequestBusinessCategory(selectedCategory);
+      if (requestCategory) {
+        // A request-only category has no ready-made demo/package attached yet.
+        // Clear any previously selected demo package to avoid mislabelling the enquiry.
+        state.selectedDemo = null;
+        state.selectedProduct = null;
+        state.selectedPackage = null;
+        if (codeSelect) { codeSelect.value = ''; codeSelect.required = false; }
+        if (packageSelect) { packageSelect.innerHTML = '<option value="">Choose a package</option>'; packageSelect.required = false; }
+        if (priceSelect) { priceSelect.innerHTML = '<option value="">Choose a displayed price</option>'; priceSelect.required = false; }
+      }
+      if (businessType) {
+        businessType.required = Boolean(requestCategory?.custom);
+        businessType.placeholder = requestCategory?.custom ? 'Enter your category, e.g. Kirana, boutique, hardware shop' : 'e.g. Kirana, clothing store, general store';
+        if (requestCategory) businessType.value = requestCategory.custom ? '' : requestCategory.name;
+        else if (category) businessType.value = category.name;
+        else businessType.value = '';
+      }
+      if (businessTypeLabel) businessTypeLabel.textContent = requestCategory?.custom ? 'Enter your business category *' : 'Business / shop category';
       const list = state.demos.filter(item => item.category === selectedCategory);
-      if (demoSelect) demoSelect.innerHTML = '<option value="">Choose a demo design</option>' + list.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.demoCode || item.id)} — ${escapeHTML(item.name)}</option>`).join('');
+      if (demoSelect) {
+        demoSelect.disabled = Boolean(requestCategory);
+        demoSelect.innerHTML = requestCategory
+          ? '<option value="">No ready-made demo yet — request a custom design</option>'
+          : '<option value="">Choose a demo design</option>' + list.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.demoCode || item.id)} — ${escapeHTML(item.name)}</option>`).join('');
+      }
       if (designCodeInput) designCodeInput.value = '';
       state.selectedDemo = null;
     };
@@ -562,6 +618,26 @@
       data.demo_code = submittedDemo.demoCode || '';
       data.demo_category = getDemoCategory(submittedDemo.category)?.name || submittedDemo.category;
       data.product_code = submittedDemo.productCode || data.product_code;
+    } else {
+      const requestCategory = getRequestBusinessCategory(data.demo_category);
+      const listedCategory = getDemoCategory(data.demo_category);
+      if (requestCategory) {
+        data.requested_category_option = requestCategory.name;
+        if (requestCategory.custom) {
+          const customCategoryName = String(data.business_event_type || '').trim();
+          data.demo_category = customCategoryName;
+          data.custom_business_category = customCategoryName;
+          data.business_event_type = customCategoryName;
+        } else {
+          data.demo_category = requestCategory.name;
+          if (!String(data.business_event_type || '').trim()) data.business_event_type = requestCategory.name;
+        }
+      } else if (listedCategory) {
+        data.demo_category = listedCategory.name;
+        if (!String(data.business_event_type || '').trim()) data.business_event_type = listedCategory.name;
+      } else if (!data.demo_category && String(data.business_event_type || '').trim()) {
+        data.demo_category = String(data.business_event_type).trim();
+      }
     }
     const product = state.selectedProduct;
     const mode = selectedMode(product);
@@ -636,7 +712,26 @@
     $('#price-filter')?.addEventListener('change', event => { state.priceRange = event.target.value; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); });
     $('#sort-products')?.addEventListener('change', event => { state.sort = event.target.value; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); });
     $('#store-demo-category')?.addEventListener('change', event => { state.storeDemoCategory = event.target.value; state.category = 'all'; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); });
-    $('#demo-category-directory')?.addEventListener('click', event => { const button = event.target.closest('[data-browse-category]'); if (!button) return; state.storeDemoCategory = button.dataset.browseCategory; state.category = 'all'; const select = $('#store-demo-category'); if (select) select.value = state.storeDemoCategory; renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true); $('#store').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#demo-category-directory')?.addEventListener('click', event => {
+      if (event.target.closest('[data-request-custom-category]')) {
+        openEnquiry(null, null);
+        const categorySelect = $('#enquiry-demo-category');
+        if (categorySelect) {
+          categorySelect.value = 'request-other-business';
+          categorySelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        window.setTimeout(() => $('#enquiry-business-type')?.focus(), 90);
+        return;
+      }
+      const button = event.target.closest('[data-browse-category]');
+      if (!button) return;
+      state.storeDemoCategory = button.dataset.browseCategory;
+      state.category = 'all';
+      const select = $('#store-demo-category');
+      if (select) select.value = state.storeDemoCategory;
+      renderDemoGrid($('#store-demo-preview-grid'), state.storeDemoCategory, $('#store-demo-results-count'), true);
+      $('#store').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     $('#store-demo-preview-grid')?.addEventListener('click', event => {
       if (event.target.closest('[data-clear-demo-filters]')) {
         state.query = ''; state.priceRange = 'all'; state.sort = 'featured'; state.category = 'all'; state.storeDemoCategory = 'all';
